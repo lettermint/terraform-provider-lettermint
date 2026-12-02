@@ -10,7 +10,7 @@
     {
       "id": "team",
       "file": "team-openapi.json",
-      "sha256": "d62310dabbe5ee1a15944428459fd9792c632e772fbb37e3d61ad24b75d7ad83"
+      "sha256": "384094557517ab686eab2729979c62b78e4d442f5657e11b75c777ff8647e457"
     }
   ],
   "operation_statuses": {
@@ -100,7 +100,11 @@
     "team#getTeamInvite": "intentionally-excluded",
     "team#updateTeamInvite": "intentionally-excluded",
     "team#deleteTeamInvite": "intentionally-excluded",
-    "team#retryWebhookDelivery": "intentionally-excluded"
+    "team#retryWebhookDelivery": "intentionally-excluded",
+    "team#listRouteInboundRules": "intentionally-excluded",
+    "team#createRouteInboundRule": "intentionally-excluded",
+    "team#updateRouteInboundRule": "intentionally-excluded",
+    "team#deleteRouteInboundRule": "intentionally-excluded"
   },
   "field_status_overrides": {
     "team#/components/schemas/StoreWebhookData/properties/basic_auth": "implemented",

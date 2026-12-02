@@ -9,7 +9,7 @@
     {
       "id": "team",
       "file": "team-openapi.json",
-      "sha256": "d62310dabbe5ee1a15944428459fd9792c632e772fbb37e3d61ad24b75d7ad83"
+      "sha256": "384094557517ab686eab2729979c62b78e4d442f5657e11b75c777ff8647e457"
     }
   ],
   "operations": [
@@ -82,6 +82,13 @@
       "path": "/projects/{projectId}/routes",
       "operation_id": "createRoute",
       "status": "implemented"
+    },
+    {
+      "key": "team#createRouteInboundRule",
+      "method": "POST",
+      "path": "/routes/{routeId}/inbound-rules",
+      "operation_id": "createRouteInboundRule",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#createSuppressions",
@@ -159,6 +166,13 @@
       "path": "/routes/{routeId}",
       "operation_id": "deleteRoute",
       "status": "implemented"
+    },
+    {
+      "key": "team#deleteRouteInboundRule",
+      "method": "DELETE",
+      "path": "/routes/{routeId}/inbound-rules/{ruleId}",
+      "operation_id": "deleteRouteInboundRule",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#deleteSuppression",
@@ -371,6 +385,13 @@
       "status": "implemented"
     },
     {
+      "key": "team#listRouteInboundRules",
+      "method": "GET",
+      "path": "/routes/{routeId}/inbound-rules",
+      "operation_id": "listRouteInboundRules",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#listRoutes",
       "method": "GET",
       "path": "/projects/{projectId}/routes",
@@ -544,6 +565,13 @@
       "path": "/routes/{routeId}",
       "operation_id": "updateRoute",
       "status": "implemented"
+    },
+    {
+      "key": "team#updateRouteInboundRule",
+      "method": "PATCH",
+      "path": "/routes/{routeId}/inbound-rules/{ruleId}",
+      "operation_id": "updateRouteInboundRule",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#updateTeam",
@@ -1745,6 +1773,21 @@
       "status": "intentionally-excluded"
     },
     {
+      "key": "team#/components/schemas/CreateInboundRuleRequest/properties/action",
+      "source_pointer": "/components/schemas/CreateInboundRuleRequest/properties/action",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/CreateInboundRuleRequest/properties/position",
+      "source_pointer": "/components/schemas/CreateInboundRuleRequest/properties/position",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/CreateInboundRuleRequest/properties/senders",
+      "source_pointer": "/components/schemas/CreateInboundRuleRequest/properties/senders",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/email",
       "source_pointer": "/components/schemas/CreateTeamInviteData/properties/email",
       "status": "intentionally-excluded"
@@ -2110,6 +2153,61 @@
       "status": "implemented"
     },
     {
+      "key": "team#/components/schemas/InboundRule/properties/action",
+      "source_pointer": "/components/schemas/InboundRule/properties/action",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRule/properties/created_at",
+      "source_pointer": "/components/schemas/InboundRule/properties/created_at",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRule/properties/id",
+      "source_pointer": "/components/schemas/InboundRule/properties/id",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRule/properties/last_matched_at",
+      "source_pointer": "/components/schemas/InboundRule/properties/last_matched_at",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRule/properties/position",
+      "source_pointer": "/components/schemas/InboundRule/properties/position",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRule/properties/senders",
+      "source_pointer": "/components/schemas/InboundRule/properties/senders",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRuleListResponse/properties/data",
+      "source_pointer": "/components/schemas/InboundRuleListResponse/properties/data",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRuleMutationResponse/properties/data",
+      "source_pointer": "/components/schemas/InboundRuleMutationResponse/properties/data",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRuleMutationResponse/properties/message",
+      "source_pointer": "/components/schemas/InboundRuleMutationResponse/properties/message",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRuleSender/properties/type",
+      "source_pointer": "/components/schemas/InboundRuleSender/properties/type",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/InboundRuleSender/properties/value",
+      "source_pointer": "/components/schemas/InboundRuleSender/properties/value",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/MessageAttachmentData/properties/content_id",
       "source_pointer": "/components/schemas/MessageAttachmentData/properties/content_id",
       "status": "intentionally-excluded"
@@ -2167,6 +2265,11 @@
     {
       "key": "team#/components/schemas/MessageData/properties/id",
       "source_pointer": "/components/schemas/MessageData/properties/id",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageData/properties/malware",
+      "source_pointer": "/components/schemas/MessageData/properties/malware",
       "status": "intentionally-excluded"
     },
     {
@@ -2402,6 +2505,36 @@
     {
       "key": "team#/components/schemas/MessageListData/properties/type",
       "source_pointer": "/components/schemas/MessageListData/properties/type",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageMalwareData/properties/detections",
+      "source_pointer": "/components/schemas/MessageMalwareData/properties/detections",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageMalwareData/properties/signatures",
+      "source_pointer": "/components/schemas/MessageMalwareData/properties/signatures",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageMalwareDetectionData/properties/family",
+      "source_pointer": "/components/schemas/MessageMalwareDetectionData/properties/family",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageMalwareDetectionData/properties/kind",
+      "source_pointer": "/components/schemas/MessageMalwareDetectionData/properties/kind",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageMalwareDetectionData/properties/platform",
+      "source_pointer": "/components/schemas/MessageMalwareDetectionData/properties/platform",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/MessageMalwareDetectionData/properties/signature",
+      "source_pointer": "/components/schemas/MessageMalwareDetectionData/properties/signature",
       "status": "intentionally-excluded"
     },
     {
@@ -2910,6 +3043,11 @@
       "status": "intentionally-excluded"
     },
     {
+      "key": "team#/components/schemas/RouteData/properties/inbound_quarantine_malware",
+      "source_pointer": "/components/schemas/RouteData/properties/inbound_quarantine_malware",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/RouteData/properties/inbound_route_domain",
       "source_pointer": "/components/schemas/RouteData/properties/inbound_route_domain",
       "status": "intentionally-excluded"
@@ -2918,6 +3056,11 @@
       "key": "team#/components/schemas/RouteData/properties/inbound_spam_threshold",
       "source_pointer": "/components/schemas/RouteData/properties/inbound_spam_threshold",
       "status": "implemented"
+    },
+    {
+      "key": "team#/components/schemas/RouteData/properties/inbound_unmatched_action",
+      "source_pointer": "/components/schemas/RouteData/properties/inbound_unmatched_action",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#/components/schemas/RouteData/properties/is_default",
@@ -3310,6 +3453,11 @@
       "status": "intentionally-excluded"
     },
     {
+      "key": "team#/components/schemas/StatsTotalsData/properties/complaint_rate",
+      "source_pointer": "/components/schemas/StatsTotalsData/properties/complaint_rate",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/StatsTotalsData/properties/delivered",
       "source_pointer": "/components/schemas/StatsTotalsData/properties/delivered",
       "status": "intentionally-excluded"
@@ -3445,6 +3593,11 @@
       "status": "intentionally-excluded"
     },
     {
+      "key": "team#/components/schemas/StoreRouteData/properties/inbound_quarantine_malware",
+      "source_pointer": "/components/schemas/StoreRouteData/properties/inbound_quarantine_malware",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/StoreRouteData/properties/inbound_settings",
       "source_pointer": "/components/schemas/StoreRouteData/properties/inbound_settings",
       "status": "intentionally-excluded"
@@ -3452,6 +3605,11 @@
     {
       "key": "team#/components/schemas/StoreRouteData/properties/inbound_spam_threshold",
       "source_pointer": "/components/schemas/StoreRouteData/properties/inbound_spam_threshold",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/StoreRouteData/properties/inbound_unmatched_action",
+      "source_pointer": "/components/schemas/StoreRouteData/properties/inbound_unmatched_action",
       "status": "intentionally-excluded"
     },
     {
@@ -4080,6 +4238,21 @@
       "status": "implemented"
     },
     {
+      "key": "team#/components/schemas/UpdateInboundRuleRequest/properties/action",
+      "source_pointer": "/components/schemas/UpdateInboundRuleRequest/properties/action",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/UpdateInboundRuleRequest/properties/position",
+      "source_pointer": "/components/schemas/UpdateInboundRuleRequest/properties/position",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/UpdateInboundRuleRequest/properties/senders",
+      "source_pointer": "/components/schemas/UpdateInboundRuleRequest/properties/senders",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/UpdateProjectData/properties/default_route_id",
       "source_pointer": "/components/schemas/UpdateProjectData/properties/default_route_id",
       "status": "intentionally-excluded"
@@ -4120,6 +4293,11 @@
       "status": "intentionally-excluded"
     },
     {
+      "key": "team#/components/schemas/UpdateRouteData/properties/inbound_quarantine_malware",
+      "source_pointer": "/components/schemas/UpdateRouteData/properties/inbound_quarantine_malware",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/UpdateRouteData/properties/inbound_settings",
       "source_pointer": "/components/schemas/UpdateRouteData/properties/inbound_settings",
       "status": "implemented"
@@ -4127,6 +4305,11 @@
     {
       "key": "team#/components/schemas/UpdateRouteData/properties/inbound_spam_threshold",
       "source_pointer": "/components/schemas/UpdateRouteData/properties/inbound_spam_threshold",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#/components/schemas/UpdateRouteData/properties/inbound_unmatched_action",
+      "source_pointer": "/components/schemas/UpdateRouteData/properties/inbound_unmatched_action",
       "status": "intentionally-excluded"
     },
     {
@@ -4150,9 +4333,19 @@
       "status": "implemented"
     },
     {
+      "key": "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_quarantine_malware",
+      "source_pointer": "/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_quarantine_malware",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_spam_threshold",
       "source_pointer": "/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_spam_threshold",
       "status": "implemented"
+    },
+    {
+      "key": "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action",
+      "source_pointer": "/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#/components/schemas/UpdateRouteSettingsData/properties/disable_hosted_unsubscribe",
@@ -5260,6 +5453,11 @@
       "status": "implemented"
     },
     {
+      "key": "team#operation/createRouteInboundRule/parameter/path/routeId",
+      "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules/post/parameters/0",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#operation/deleteDomain/parameter/path/domainId",
       "source_pointer": "/paths/~1domains~1{domainId}/delete/parameters/0",
       "status": "implemented"
@@ -5293,6 +5491,16 @@
       "key": "team#operation/deleteRoute/parameter/path/routeId",
       "source_pointer": "/paths/~1routes~1{routeId}/delete/parameters/0",
       "status": "implemented"
+    },
+    {
+      "key": "team#operation/deleteRouteInboundRule/parameter/path/routeId",
+      "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/delete/parameters/0",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#operation/deleteRouteInboundRule/parameter/path/ruleId",
+      "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/delete/parameters/1",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#operation/deleteSuppression/parameter/path/suppressionId",
@@ -5650,6 +5858,11 @@
       "status": "implemented"
     },
     {
+      "key": "team#operation/listRouteInboundRules/parameter/path/routeId",
+      "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules/get/parameters/0",
+      "status": "intentionally-excluded"
+    },
+    {
       "key": "team#operation/listRoutes/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1routes/get/parameters/0",
       "status": "implemented"
@@ -5943,6 +6156,16 @@
       "key": "team#operation/updateRoute/parameter/path/routeId",
       "source_pointer": "/paths/~1routes~1{routeId}/put/parameters/0",
       "status": "implemented"
+    },
+    {
+      "key": "team#operation/updateRouteInboundRule/parameter/path/routeId",
+      "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/patch/parameters/0",
+      "status": "intentionally-excluded"
+    },
+    {
+      "key": "team#operation/updateRouteInboundRule/parameter/path/ruleId",
+      "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/patch/parameters/1",
+      "status": "intentionally-excluded"
     },
     {
       "key": "team#operation/updateTeamApiToken/parameter/path/tokenId",
