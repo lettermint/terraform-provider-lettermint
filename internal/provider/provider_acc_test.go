@@ -124,6 +124,7 @@ func (a *acceptanceAPI) RoundTrip(request *http.Request) (*http.Response, error)
 			"id": testRouteID, "project_id": testProjectID, "slug": "support", "name": body["name"], "route_type": body["route_type"],
 			"is_default": false, "inbound_address": "support@inbound.lettermint.co", "inbound_domain": nil,
 			"inbound_domain_verified_at": nil, "inbound_spam_threshold": nil, "attachment_delivery": "inline",
+			"inbound_mx_hostname": "mx.example.test", "inbound_unmatched_action": "spam_filter", "inbound_quarantine_malware": true,
 			"settings": map[string]any{}, "created_at": "2026-09-29T00:00:00Z", "updated_at": "2026-09-29T00:00:00Z",
 		}
 		return apiResponse(request, http.StatusCreated, map[string]any{"data": a.route, "message": "Route created successfully."})
@@ -136,6 +137,7 @@ func (a *acceptanceAPI) RoundTrip(request *http.Request) (*http.Response, error)
 		body := requestJSON(request)
 		a.expectBody(body, map[string]any{"inbound_settings": map[string]any{
 			"inbound_domain": "support.example.com", "inbound_spam_threshold": float64(5), "attachment_delivery": "url",
+			"inbound_unmatched_action": "quarantine", "inbound_quarantine_malware": false,
 		}})
 		if value, ok := body["name"]; ok {
 			a.route["name"] = value
@@ -144,7 +146,7 @@ func (a *acceptanceAPI) RoundTrip(request *http.Request) (*http.Response, error)
 			a.route["settings"] = settings
 		}
 		if inbound, ok := body["inbound_settings"].(map[string]any); ok {
-			for _, key := range []string{"inbound_domain", "inbound_spam_threshold", "attachment_delivery"} {
+			for _, key := range []string{"inbound_domain", "inbound_spam_threshold", "attachment_delivery", "inbound_unmatched_action", "inbound_quarantine_malware"} {
 				if value, exists := inbound[key]; exists {
 					a.route[key] = value
 				}
@@ -307,6 +309,9 @@ func TestAccCurrentSDKSubset(t *testing.T) {
 					resource.TestCheckResourceAttr("lettermint_project.test", "api_token", "lm_project_test"),
 					resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.0.id", testRecordID),
 					resource.TestCheckResourceAttr("lettermint_route.test", "inbound_domain", "support.example.com"),
+					resource.TestCheckResourceAttr("lettermint_route.test", "inbound_mx_hostname", "mx.example.test"),
+					resource.TestCheckResourceAttr("lettermint_route.test", "inbound_unmatched_action", "quarantine"),
+					resource.TestCheckResourceAttr("lettermint_route.test", "inbound_quarantine_malware", "false"),
 					resource.TestCheckResourceAttr("lettermint_webhook.test", "secret", "whsec_test"),
 				),
 			},
@@ -422,12 +427,14 @@ resource "lettermint_domain" "test" {
 }
 
 resource "lettermint_route" "test" {
-  project_id             = lettermint_project.test.id
-  name                   = "Support"
-  route_type             = "inbound"
-  inbound_domain         = "support.example.com"
-  inbound_spam_threshold = 5
-  attachment_delivery    = "url"
+  project_id                 = lettermint_project.test.id
+  name                       = "Support"
+  route_type                 = "inbound"
+  inbound_domain             = "support.example.com"
+  inbound_spam_threshold     = 5
+  inbound_unmatched_action   = "quarantine"
+  inbound_quarantine_malware = false
+  attachment_delivery        = "url"
 }
 
 resource "lettermint_webhook" "test" {

@@ -3040,12 +3040,12 @@
     {
       "key": "team#/components/schemas/RouteData/properties/inbound_mx_hostname",
       "source_pointer": "/components/schemas/RouteData/properties/inbound_mx_hostname",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/RouteData/properties/inbound_quarantine_malware",
       "source_pointer": "/components/schemas/RouteData/properties/inbound_quarantine_malware",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/RouteData/properties/inbound_route_domain",
@@ -3060,7 +3060,7 @@
     {
       "key": "team#/components/schemas/RouteData/properties/inbound_unmatched_action",
       "source_pointer": "/components/schemas/RouteData/properties/inbound_unmatched_action",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/RouteData/properties/is_default",
@@ -4335,7 +4335,7 @@
     {
       "key": "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_quarantine_malware",
       "source_pointer": "/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_quarantine_malware",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_spam_threshold",
@@ -4345,7 +4345,7 @@
     {
       "key": "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action",
       "source_pointer": "/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateRouteSettingsData/properties/disable_hosted_unsubscribe",

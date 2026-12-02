@@ -14,12 +14,19 @@ Manage a Lettermint route.
 
 ```terraform
 resource "lettermint_route" "inbound" {
-  project_id             = lettermint_project.application.id
-  name                   = "Support"
-  route_type             = "inbound"
-  inbound_domain         = "support.example.com"
-  inbound_spam_threshold = 5
-  attachment_delivery    = "url"
+  project_id                 = lettermint_project.application.id
+  name                       = "Support"
+  route_type                 = "inbound"
+  inbound_domain             = "support.example.com"
+  inbound_spam_threshold     = 5
+  inbound_unmatched_action   = "spam_filter"
+  inbound_quarantine_malware = true
+  attachment_delivery        = "url"
+}
+
+# Use the computed MX hostname as the target of the MX record for the inbound domain.
+output "inbound_mx_hostname" {
+  value = lettermint_route.inbound.inbound_mx_hostname
 }
 ```
 
@@ -38,7 +45,9 @@ resource "lettermint_route" "inbound" {
 - `disable_hosted_unsubscribe` (Boolean) Whether hosted unsubscribe injection is disabled.
 - `generate_plaintext_fallback` (Boolean) Whether Lettermint generates a plaintext fallback.
 - `inbound_domain` (String) Custom inbound domain.
+- `inbound_quarantine_malware` (Boolean) Whether inbound messages that contain malware are held in quarantine. On by default. When off, they are processed like other messages, and the `message.inbound` webhook still names the malware. Only accepted for inbound routes.
 - `inbound_spam_threshold` (Number) Inbound spam threshold.
+- `inbound_unmatched_action` (String) What happens to inbound messages that no inbound rule matches. `spam_filter` lets the spam threshold decide; `quarantine` holds them in quarantine; `reject` refuses them during the SMTP transaction with a 550 reply. Only accepted for inbound routes.
 - `redact_email_content` (Boolean) Whether dashboard email content is redacted.
 - `slug` (String) Route slug.
 - `suppress_auto_responders` (Boolean) Whether outbound messages suppress auto responders.
@@ -53,6 +62,7 @@ resource "lettermint_route" "inbound" {
 - `id` (String) Lettermint resource ID.
 - `inbound_address` (String) Generated inbound address.
 - `inbound_domain_verified_at` (String) Inbound domain verification time.
+- `inbound_mx_hostname` (String) Hostname of the MX record that receives the inbound mail of this route. Use it as the MX record target of the inbound domain.
 - `is_default` (Boolean) Whether this is the default route.
 - `updated_at` (String) Last update time.
 
