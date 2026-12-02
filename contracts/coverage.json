@@ -88,7 +88,7 @@
       "method": "POST",
       "path": "/routes/{routeId}/inbound-rules",
       "operation_id": "createRouteInboundRule",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#createSuppressions",
@@ -172,7 +172,7 @@
       "method": "DELETE",
       "path": "/routes/{routeId}/inbound-rules/{ruleId}",
       "operation_id": "deleteRouteInboundRule",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteSuppression",
@@ -389,7 +389,7 @@
       "method": "GET",
       "path": "/routes/{routeId}/inbound-rules",
       "operation_id": "listRouteInboundRules",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#listRoutes",
@@ -571,7 +571,7 @@
       "method": "PATCH",
       "path": "/routes/{routeId}/inbound-rules/{ruleId}",
       "operation_id": "updateRouteInboundRule",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#updateTeam",
@@ -1775,17 +1775,17 @@
     {
       "key": "team#/components/schemas/CreateInboundRuleRequest/properties/action",
       "source_pointer": "/components/schemas/CreateInboundRuleRequest/properties/action",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateInboundRuleRequest/properties/position",
       "source_pointer": "/components/schemas/CreateInboundRuleRequest/properties/position",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateInboundRuleRequest/properties/senders",
       "source_pointer": "/components/schemas/CreateInboundRuleRequest/properties/senders",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/email",
@@ -2155,42 +2155,42 @@
     {
       "key": "team#/components/schemas/InboundRule/properties/action",
       "source_pointer": "/components/schemas/InboundRule/properties/action",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRule/properties/created_at",
       "source_pointer": "/components/schemas/InboundRule/properties/created_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRule/properties/id",
       "source_pointer": "/components/schemas/InboundRule/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRule/properties/last_matched_at",
       "source_pointer": "/components/schemas/InboundRule/properties/last_matched_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRule/properties/position",
       "source_pointer": "/components/schemas/InboundRule/properties/position",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRule/properties/senders",
       "source_pointer": "/components/schemas/InboundRule/properties/senders",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRuleListResponse/properties/data",
       "source_pointer": "/components/schemas/InboundRuleListResponse/properties/data",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRuleMutationResponse/properties/data",
       "source_pointer": "/components/schemas/InboundRuleMutationResponse/properties/data",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRuleMutationResponse/properties/message",
@@ -2200,12 +2200,12 @@
     {
       "key": "team#/components/schemas/InboundRuleSender/properties/type",
       "source_pointer": "/components/schemas/InboundRuleSender/properties/type",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/InboundRuleSender/properties/value",
       "source_pointer": "/components/schemas/InboundRuleSender/properties/value",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/MessageAttachmentData/properties/content_id",
@@ -4240,17 +4240,17 @@
     {
       "key": "team#/components/schemas/UpdateInboundRuleRequest/properties/action",
       "source_pointer": "/components/schemas/UpdateInboundRuleRequest/properties/action",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateInboundRuleRequest/properties/position",
       "source_pointer": "/components/schemas/UpdateInboundRuleRequest/properties/position",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateInboundRuleRequest/properties/senders",
       "source_pointer": "/components/schemas/UpdateInboundRuleRequest/properties/senders",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateProjectData/properties/default_route_id",
@@ -5455,7 +5455,7 @@
     {
       "key": "team#operation/createRouteInboundRule/parameter/path/routeId",
       "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules/post/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteDomain/parameter/path/domainId",
@@ -5495,12 +5495,12 @@
     {
       "key": "team#operation/deleteRouteInboundRule/parameter/path/routeId",
       "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteRouteInboundRule/parameter/path/ruleId",
       "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/delete/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteSuppression/parameter/path/suppressionId",
@@ -5860,7 +5860,7 @@
     {
       "key": "team#operation/listRouteInboundRules/parameter/path/routeId",
       "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listRoutes/parameter/path/projectId",
@@ -6160,12 +6160,12 @@
     {
       "key": "team#operation/updateRouteInboundRule/parameter/path/routeId",
       "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/patch/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateRouteInboundRule/parameter/path/ruleId",
       "source_pointer": "/paths/~1routes~1{routeId}~1inbound-rules~1{ruleId}/patch/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateTeamApiToken/parameter/path/tokenId",

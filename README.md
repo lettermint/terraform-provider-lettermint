@@ -68,6 +68,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_domain`](docs/resources/domain.md) manages a sending domain.
 - [`lettermint_route`](docs/resources/route.md) manages a route and its inbound settings.
 - [`lettermint_webhook`](docs/resources/webhook.md) manages a route-scoped webhook.
+- [`lettermint_route_inbound_rule`](docs/resources/route_inbound_rule.md) manages an inbound rule of an inbound route.
 
 ## Data Sources
 
@@ -76,6 +77,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_domain`](docs/data-sources/domain.md) and [`lettermint_domains`](docs/data-sources/domains.md) read domains.
 - [`lettermint_route`](docs/data-sources/route.md) and [`lettermint_routes`](docs/data-sources/routes.md) read routes.
 - [`lettermint_webhook`](docs/data-sources/webhook.md) and [`lettermint_webhooks`](docs/data-sources/webhooks.md) read route-scoped webhooks.
+- [`lettermint_route_inbound_rules`](docs/data-sources/route_inbound_rules.md) reads the inbound rules of an inbound route.
 
 ## Actions
 

@@ -62,6 +62,14 @@ func boolPointer(value types.Bool) *bool {
 	return &v
 }
 
+func intPointer(value types.Int64) *int {
+	if value.IsNull() || value.IsUnknown() {
+		return nil
+	}
+	v := int(value.ValueInt64())
+	return &v
+}
+
 // knownString maps a planned value to an optional and nullable request field.
 // A known value is sent. A null or unknown value is absent, so the API keeps
 // its current value. The provider never sends an explicit null here.
