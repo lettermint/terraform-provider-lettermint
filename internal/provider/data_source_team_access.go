@@ -118,3 +118,58 @@ func (d *teamInvitesDataSource) Read(ctx context.Context, req datasource.ReadReq
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &config)...)
 }
+
+type teamMembersDataSource struct{ client *clientData }
+
+type teamMembersDataSourceModel struct {
+	ProjectID types.String          `tfsdk:"project_id"`
+	PageSize  types.Int64           `tfsdk:"page_size"`
+	Members   []teamMemberListModel `tfsdk:"members"`
+}
+type teamMemberListModel struct {
+	ID           types.String             `tfsdk:"id"`
+	Name         types.String             `tfsdk:"name"`
+	Email        types.String             `tfsdk:"email"`
+	RoleID       types.String             `tfsdk:"role_id"`
+	RoleName     types.String             `tfsdk:"role_name"`
+	ProjectScope types.String             `tfsdk:"project_scope"`
+	Projects     []teamAccessProjectModel `tfsdk:"projects"`
+	JoinedAt     types.String             `tfsdk:"joined_at"`
+}
+
+func NewTeamMembersDataSource() datasource.DataSource { return &teamMembersDataSource{} }
+
+func (d *teamMembersDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_team_members"
+}
+func (d *teamMembersDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
+	configureDataSource(req.ProviderData, &d.client, resp)
+}
+func (d *teamMembersDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+	resp.Schema = schema.Schema{Description: "List the members of the Lettermint team with their role and project access.", Attributes: map[string]schema.Attribute{
+		"project_id": schema.StringAttribute{Optional: true, Description: "List only the members who can access this project: members with access to all projects and members selected for it. An unknown project returns an empty list.", Validators: uuidValidators()},
+		"page_size":  pageSizeAttribute(),
+		"members": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
+			"id": schema.StringAttribute{Computed: true, Description: "User ID of the member."}, "name": schema.StringAttribute{Computed: true}, "email": schema.StringAttribute{Computed: true},
+			"role_id": schema.StringAttribute{Computed: true}, "role_name": schema.StringAttribute{Computed: true},
+			"project_scope": schema.StringAttribute{Computed: true, Description: "Project access scope: all or selected."}, "projects": teamAccessProjectsAttribute(), "joined_at": schema.StringAttribute{Computed: true},
+		}}},
+	}}
+}
+func (d *teamMembersDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	var config teamMembersDataSourceModel
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	config.Members = []teamMemberListModel{}
+	query := &lettermint.ListTeamMembersQuery{FilterProjectID: queryString(config.ProjectID), PageSize: queryInt(config.PageSize)}
+	for item, err := range d.client.Team.Members.Iterate(ctx, query) {
+		if err != nil {
+			appendClientDiagnostic(&resp.Diagnostics, "Cannot list team members", err)
+			return
+		}
+		config.Members = append(config.Members, teamMemberListModel{ID: stringValue(item.ID), Name: stringValue(item.Name), Email: stringValue(item.Email), RoleID: stringValue(item.Role.ID), RoleName: stringValue(item.Role.Name), ProjectScope: stringValue(string(item.ProjectAccess.Scope)), Projects: teamAccessProjects(item.ProjectAccess), JoinedAt: nullableString(item.JoinedAt)})
+	}
+	resp.Diagnostics.Append(resp.State.Set(ctx, &config)...)
+}

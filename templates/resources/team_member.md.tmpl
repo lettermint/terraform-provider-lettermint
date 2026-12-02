@@ -1,0 +1,50 @@
+---
+page_title: "lettermint_team_member Resource - lettermint"
+subcategory: ""
+description: |-
+  Manage the role and project access of an existing Lettermint team member.
+---
+
+# lettermint_team_member (Resource)
+
+Manage the role and project access of an existing Lettermint team member.
+
+~> **Destroy keeps the member by default.** Destroying this resource removes it from the Terraform state only. The person stays in the team with the last role and project access that Terraform applied. Set `remove_on_destroy = true` and apply that change before the destroy to remove the person from the team.
+
+## Example Usage
+
+{{ tffile "examples/resources/lettermint_team_member/resource.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Create Adopts an Existing Member
+
+The API has no request that adds a person to the team. A person joins when they accept an invite. Use [`lettermint_team_invite`](team_invite.md) to invite a person, and this resource to manage the person after they join.
+
+Creating this resource does not add anyone. It replaces the current role and project access of the member with the configured values. The member must already be in the team. Otherwise, the API answers with `404`. Use the [`lettermint_team_members`](../data-sources/team_members.md) data source to find the user ID of a member.
+
+## Updates
+
+An update replaces the role and the complete project access of the member in one request. A change to `remove_on_destroy` alone sends no request.
+
+Set `project_scope` to `all` to give access to every project in the team, and leave out `project_ids`. Set `project_scope` to `selected` and set `project_ids` to give access to some projects only.
+
+## Destroy
+
+By default, destroy sends no request. The member stays in the team, and Terraform stops managing the assignment. This prevents a removed resource block, a changed `user_id`, or a `terraform destroy` from removing a person by mistake.
+
+When `remove_on_destroy` is `true`, destroy removes the person from the team. The person loses access at once and needs a new invite to join again. A change to `user_id` replaces the resource, so it then also removes the previous person.
+
+When a member leaves the team outside Terraform, a refresh removes the resource from state. The next apply fails with `404` until you remove the resource block. It does not send an invite.
+
+## Owner and Permission Limits
+
+The API protects the Owner. It rejects a change to the role of the Owner and the removal of the Owner, for example with the `owner_protected` or `last_owner` conflict codes. The Owner role cannot be assigned through the Team API. Do not manage the Owner with this resource.
+
+Members can be managed only within the limits of the caller. The API rejects an assignment that grants more than the caller can delegate. The provider shows the API error.
+
+## Import
+
+{{ codefile "shell" "examples/resources/lettermint_team_member/import.sh" }}
+
+An import does not change the assignment. `remove_on_destroy` is `false` after an import.

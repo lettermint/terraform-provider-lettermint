@@ -52,7 +52,7 @@ The provider never sends an invitation again on its own:
 
 - When a refresh does not find the invite, the provider keeps the resource in state, sets `pending` to `false`, and shows a warning. A later plan does not create the invite again.
 - The provider does not read an invite again after `pending` is `false`.
-- A change to `email`, `role_id`, `project_scope`, or `project_ids` of an invite that is no longer pending fails at plan time, because the API cannot change it.
+- A change to `email`, `role_id`, `project_scope`, or `project_ids` of an invite that is no longer pending fails at plan time, because the API cannot change it. Use [`lettermint_team_member`](team_member.md) to change the role and project access of a person who joined.
 - Destroy revokes a pending invite. It sends no request for an invite that is no longer pending, so it does not remove a person who accepted it.
 
 To send a new invitation on purpose, for example after someone revoked it, replace the resource without other changes to it:

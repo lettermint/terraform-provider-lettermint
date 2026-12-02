@@ -239,6 +239,7 @@ func teamInviteModelFromAPI(invite lettermint.TeamInviteData, previous teamInvit
 func teamInviteNotPendingDetail(state teamInviteResourceModel) string {
 	return fmt.Sprintf("Lettermint no longer returns invite %s for %s as pending. The person accepted it, or someone revoked it outside Terraform. "+
 		"Terraform keeps the invite in state with pending = false and does not send a new invitation. A change to the invite is not possible.\n\n"+
+		"Use lettermint_team_member to manage the role and project access of a person who joined. "+
 		"Remove the resource from the configuration when you no longer need it. Destroy then sends no request. "+
 		"To send a new invitation on purpose, replace the resource without other changes, for example with terraform apply -replace.",
 		state.ID.ValueString(), state.Email.ValueString())
