@@ -75,7 +75,7 @@ func (p *lettermintProvider) Metadata(_ context.Context, _ provider.MetadataRequ
 
 func (p *lettermintProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = providerschema.Schema{
-		Description: "Manage Lettermint projects, domains, routes, and route webhooks.",
+		Description: "Manage Lettermint projects, domains, routes, route webhooks, and team access.",
 		Attributes: map[string]providerschema.Attribute{
 			"team_token": providerschema.StringAttribute{
 				Optional:    true,
@@ -150,6 +150,7 @@ func (p *lettermintProvider) Resources(_ context.Context) []func() resource.Reso
 		NewWebhookResource,
 		NewRouteInboundRuleResource,
 		NewProjectTrackingDomainResource,
+		NewTeamRoleResource,
 	}
 }
 
@@ -165,6 +166,7 @@ func (p *lettermintProvider) DataSources(_ context.Context) []func() datasource.
 		NewWebhookDataSource,
 		NewWebhooksDataSource,
 		NewRouteInboundRulesDataSource,
+		NewTeamRolesDataSource,
 	}
 }
 

@@ -116,7 +116,7 @@
       "method": "POST",
       "path": "/team/roles",
       "operation_id": "createTeamRole",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#createWebhook",
@@ -207,7 +207,7 @@
       "method": "DELETE",
       "path": "/team/roles/{roleId}",
       "operation_id": "deleteTeamRole",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteWebhook",
@@ -319,7 +319,7 @@
       "method": "GET",
       "path": "/team/roles/{roleId}",
       "operation_id": "getTeamRole",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#getTeamUsage",
@@ -431,7 +431,7 @@
       "method": "GET",
       "path": "/team/roles",
       "operation_id": "listTeamRoles",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#listWebhookDeliveries",
@@ -606,7 +606,7 @@
       "method": "PUT",
       "path": "/team/roles/{roleId}",
       "operation_id": "updateTeamRole",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#updateWebhook",
@@ -1815,17 +1815,17 @@
     {
       "key": "team#/components/schemas/CreateTeamRoleData/properties/description",
       "source_pointer": "/components/schemas/CreateTeamRoleData/properties/description",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamRoleData/properties/name",
       "source_pointer": "/components/schemas/CreateTeamRoleData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamRoleData/properties/permissions",
       "source_pointer": "/components/schemas/CreateTeamRoleData/properties/permissions",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DnsRecordVerificationFailureResponse/properties/message",
@@ -4160,37 +4160,37 @@
     {
       "key": "team#/components/schemas/TeamRoleData/properties/assignable",
       "source_pointer": "/components/schemas/TeamRoleData/properties/assignable",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamRoleData/properties/description",
       "source_pointer": "/components/schemas/TeamRoleData/properties/description",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamRoleData/properties/id",
       "source_pointer": "/components/schemas/TeamRoleData/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamRoleData/properties/name",
       "source_pointer": "/components/schemas/TeamRoleData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamRoleData/properties/permissions",
       "source_pointer": "/components/schemas/TeamRoleData/properties/permissions",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamRoleData/properties/system_key",
       "source_pointer": "/components/schemas/TeamRoleData/properties/system_key",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamRoleListResponse/properties/data",
       "source_pointer": "/components/schemas/TeamRoleListResponse/properties/data",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamUsageDetailData/properties/current_period",
@@ -4450,17 +4450,17 @@
     {
       "key": "team#/components/schemas/UpdateTeamRoleData/properties/description",
       "source_pointer": "/components/schemas/UpdateTeamRoleData/properties/description",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamRoleData/properties/name",
       "source_pointer": "/components/schemas/UpdateTeamRoleData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamRoleData/properties/permissions",
       "source_pointer": "/components/schemas/UpdateTeamRoleData/properties/permissions",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateWebhookData/properties/basic_auth",
@@ -5525,12 +5525,12 @@
     {
       "key": "team#operation/deleteTeamRole/parameter/path/roleId",
       "source_pointer": "/paths/~1team~1roles~1{roleId}/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteTeamRole/parameter/query/replacement_role_id",
       "source_pointer": "/paths/~1team~1roles~1{roleId}/delete/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteWebhook/parameter/path/webhookId",
@@ -5645,7 +5645,7 @@
     {
       "key": "team#operation/getTeamRole/parameter/path/roleId",
       "source_pointer": "/paths/~1team~1roles~1{roleId}/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/getWebhook/parameter/path/webhookId",
@@ -6185,7 +6185,7 @@
     {
       "key": "team#operation/updateTeamRole/parameter/path/roleId",
       "source_pointer": "/paths/~1team~1roles~1{roleId}/put/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateWebhook/parameter/path/webhookId",
