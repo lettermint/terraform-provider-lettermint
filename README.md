@@ -86,6 +86,10 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_verify_domain_dns_record`](docs/actions/verify_domain_dns_record.md) verifies one DNS record.
 - [`lettermint_verify_route_inbound_domain`](docs/actions/verify_route_inbound_domain.md) verifies a route inbound domain.
 - [`lettermint_verify_project_tracking_domain`](docs/actions/verify_project_tracking_domain.md) verifies the CNAME record of a project tracking domain.
+- [`lettermint_start_domain_dkim_upgrade`](docs/actions/start_domain_dkim_upgrade.md) starts the managed DKIM upgrade of a `legacy_txt` domain.
+- [`lettermint_activate_domain_dkim_upgrade`](docs/actions/activate_domain_dkim_upgrade.md) activates a managed DKIM upgrade.
+- [`lettermint_cancel_domain_dkim_upgrade`](docs/actions/cancel_domain_dkim_upgrade.md) cancels a managed DKIM upgrade.
+- [`lettermint_rotate_domain_dkim_key`](docs/actions/rotate_domain_dkim_key.md) rotates a managed DKIM key.
 
 Terraform actions require Terraform 1.14 or later.
 
@@ -98,6 +102,8 @@ Terraform does not know the DNS record collection keys before Lettermint creates
 A later domain read can omit the optional DNS record relationship. The provider keeps the records that are already in state. It clears the records only when the API returns an empty array.
 
 This provider does not recover DNS records on import. See the [domain DNS guide](docs/guides/domain-dns.md) for the complete flow.
+
+The computed `dkim_transition` attribute shows a DKIM upgrade or key rotation in progress, also one that started outside Terraform. A domain read does not add the DKIM CNAME records of an upgrade to `dns_records`. See [DKIM upgrade and key rotation](docs/guides/domain-dns.md#dkim-upgrade-and-key-rotation).
 
 ## Provider Scope
 

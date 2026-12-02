@@ -32,6 +32,7 @@ type domainResourceModel struct {
 	Domain          types.String `tfsdk:"domain"`
 	DKIMMode        types.String `tfsdk:"dkim_mode"`
 	RotationReady   types.Bool   `tfsdk:"rotation_ready"`
+	DKIMTransition  types.Object `tfsdk:"dkim_transition"`
 	StatusChangedAt types.String `tfsdk:"status_changed_at"`
 	DNSRecords      types.List   `tfsdk:"dns_records"`
 	ProjectIDs      types.Set    `tfsdk:"project_ids"`
@@ -75,12 +76,21 @@ func (r *domainResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 				Validators:    domainNameValidators(),
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
-			"dkim_mode":         schema.StringAttribute{Computed: true, Description: "DKIM management mode."},
-			"rotation_ready":    schema.BoolAttribute{Computed: true, Description: "Whether DKIM rotation is ready."},
+			"dkim_mode":      schema.StringAttribute{Computed: true, Description: "DKIM management mode."},
+			"rotation_ready": schema.BoolAttribute{Computed: true, Description: "Whether DKIM rotation is ready."},
+			"dkim_transition": schema.SingleNestedAttribute{
+				Computed:    true,
+				Description: dkimTransitionDescription,
+				Attributes: map[string]schema.Attribute{
+					"type":            schema.StringAttribute{Computed: true, Description: dkimTransitionTypeDescription},
+					"state":           schema.StringAttribute{Computed: true, Description: dkimTransitionStateDescription},
+					"completes_after": schema.StringAttribute{Computed: true, Description: dkimTransitionCompletesAfterDescription},
+				},
+			},
 			"status_changed_at": schema.StringAttribute{Computed: true, Description: "Last domain status change time."},
 			"dns_records": schema.ListNestedAttribute{
 				Computed:      true,
-				Description:   "DNS records returned when the domain is created. A later read preserves these records when the API omits the optional relationship.",
+				Description:   "DNS records returned when the domain is created. A later read preserves these records when the API omits the optional relationship. A read does not add the DKIM CNAME records of a later DKIM upgrade.",
 				PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()},
 				NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
 					"id":                        schema.StringAttribute{Computed: true, Description: "DNS record ID."},
@@ -243,6 +253,7 @@ func domainModelFromAPI(domain lettermint.DomainData, previous domainResourceMod
 	previous.Domain = stringValue(domain.Domain)
 	previous.DKIMMode = stringValue(string(domain.DkimMode))
 	previous.RotationReady = types.BoolValue(domain.RotationReady)
+	previous.DKIMTransition = domainDKIMTransitionValue(domain.DkimTransition)
 	previous.StatusChangedAt = nullableString(domain.StatusChangedAt)
 	previous.CreatedAt = stringValue(domain.CreatedAt)
 	if domain.DNSRecords != nil {
@@ -255,6 +266,35 @@ func domainModelFromAPI(domain lettermint.DomainData, previous domainResourceMod
 		previous.DNSRecords = types.ListNull(domainDNSRecordObjectType())
 	}
 	return previous
+}
+
+const (
+	dkimTransitionDescription               = "The DKIM upgrade or key rotation that is in progress. Null when there is none. This value also shows an upgrade or rotation that started outside Terraform, or that Lettermint started on its schedule."
+	dkimTransitionTypeDescription           = "`legacy_upgrade` moves a `legacy_txt` domain to managed DKIM. `rotation` replaces a managed DKIM key."
+	dkimTransitionStateDescription          = "Where the upgrade or rotation is. `preparing`: Lettermint is publishing the new key. `awaiting_dns`: add the DKIM CNAME records that the domain lists. `ready_to_activate`: both CNAME records are verified, so the upgrade can be activated. `grace_period`: both keys are published, and the change completes at `completes_after`. `needs_attention`: the rotation is paused until a DKIM CNAME record verifies again."
+	dkimTransitionCompletesAfterDescription = "When the grace period can end. Null until the grace period starts."
+)
+
+func domainDKIMTransitionObjectType() types.ObjectType {
+	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"type":            types.StringType,
+		"state":           types.StringType,
+		"completes_after": types.StringType,
+	}}
+}
+
+// domainDKIMTransitionValue maps the nullable DKIM transition of a domain. An
+// absent or null transition is a null object.
+func domainDKIMTransitionValue(value lettermint.Nullable[lettermint.DomainDkimTransition]) types.Object {
+	transition, ok := value.Get()
+	if !ok {
+		return types.ObjectNull(domainDKIMTransitionObjectType().AttrTypes)
+	}
+	return types.ObjectValueMust(domainDKIMTransitionObjectType().AttrTypes, map[string]attr.Value{
+		"type":            stringValue(string(transition.Type)),
+		"state":           stringValue(string(transition.State)),
+		"completes_after": nullableString(transition.CompletesAfter),
+	})
 }
 
 func domainDNSRecordObjectType() types.ObjectType {

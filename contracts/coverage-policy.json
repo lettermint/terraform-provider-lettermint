@@ -73,10 +73,10 @@
     "team#createWebhook": "implemented",
     "team#testWebhook": "intentionally-excluded",
     "team#updateWebhook": "implemented",
-    "team#startDomainDkimUpgrade": "intentionally-excluded",
-    "team#cancelDomainDkimUpgrade": "intentionally-excluded",
-    "team#activateDomainDkimUpgrade": "intentionally-excluded",
-    "team#rotateDomainDkimKey": "intentionally-excluded",
+    "team#startDomainDkimUpgrade": "implemented",
+    "team#cancelDomainDkimUpgrade": "implemented",
+    "team#activateDomainDkimUpgrade": "implemented",
+    "team#rotateDomainDkimKey": "implemented",
     "team#resendMessage": "intentionally-excluded",
     "team#getProjectTrackingDomain": "implemented",
     "team#updateProjectTrackingDomain": "implemented",
@@ -367,6 +367,12 @@
     "team#/components/schemas/ProjectTrackingDomainVerification/properties/domain": "implemented",
     "team#/components/schemas/ProjectTrackingDomainVerification/properties/expected_cname": "implemented",
     "team#/components/schemas/ProjectTrackingDomainVerification/properties/found_cname": "implemented",
-    "team#/components/schemas/ProjectTrackingDomainVerification/properties/temporary_error": "implemented"
+    "team#/components/schemas/ProjectTrackingDomainVerification/properties/temporary_error": "implemented",
+    "team#/components/schemas/DomainData/properties/dkim_transition": "implemented",
+    "team#/components/schemas/DomainDkimTransition/properties/type": "implemented",
+    "team#/components/schemas/DomainDkimTransition/properties/state": "implemented",
+    "team#/components/schemas/DomainDkimTransition/properties/completes_after": "implemented",
+    "team#/components/schemas/DomainMutationResponse/properties/data": "implemented",
+    "team#/components/schemas/DomainMutationResponse/properties/message": "implemented"
   }
 }

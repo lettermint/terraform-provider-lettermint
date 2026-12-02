@@ -39,14 +39,14 @@
       "method": "POST",
       "path": "/domains/{domainId}/dkim/upgrade/activate",
       "operation_id": "activateDomainDkimUpgrade",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#cancelDomainDkimUpgrade",
       "method": "DELETE",
       "path": "/domains/{domainId}/dkim/upgrade",
       "operation_id": "cancelDomainDkimUpgrade",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#cancelScheduledMessage",
@@ -508,7 +508,7 @@
       "method": "POST",
       "path": "/domains/{domainId}/dkim/rotate",
       "operation_id": "rotateDomainDkimKey",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#rotateProjectToken",
@@ -522,7 +522,7 @@
       "method": "POST",
       "path": "/domains/{domainId}/dkim/upgrade",
       "operation_id": "startDomainDkimUpgrade",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#testWebhook",
@@ -1960,7 +1960,7 @@
     {
       "key": "team#/components/schemas/DomainData/properties/dkim_transition",
       "source_pointer": "/components/schemas/DomainData/properties/dkim_transition",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DomainData/properties/dns_records",
@@ -2005,17 +2005,17 @@
     {
       "key": "team#/components/schemas/DomainDkimTransition/properties/completes_after",
       "source_pointer": "/components/schemas/DomainDkimTransition/properties/completes_after",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DomainDkimTransition/properties/state",
       "source_pointer": "/components/schemas/DomainDkimTransition/properties/state",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DomainDkimTransition/properties/type",
       "source_pointer": "/components/schemas/DomainDkimTransition/properties/type",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DomainDnsRecordData/properties/content",
@@ -2105,12 +2105,12 @@
     {
       "key": "team#/components/schemas/DomainMutationResponse/properties/data",
       "source_pointer": "/components/schemas/DomainMutationResponse/properties/data",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DomainMutationResponse/properties/message",
       "source_pointer": "/components/schemas/DomainMutationResponse/properties/message",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/DuplicateTeamRoleData/properties/description",
@@ -5430,12 +5430,12 @@
     {
       "key": "team#operation/activateDomainDkimUpgrade/parameter/path/domainId",
       "source_pointer": "/paths/~1domains~1{domainId}~1dkim~1upgrade~1activate/post/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/cancelDomainDkimUpgrade/parameter/path/domainId",
       "source_pointer": "/paths/~1domains~1{domainId}~1dkim~1upgrade/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/cancelScheduledMessage/parameter/path/messageId",
@@ -6115,7 +6115,7 @@
     {
       "key": "team#operation/rotateDomainDkimKey/parameter/path/domainId",
       "source_pointer": "/paths/~1domains~1{domainId}~1dkim~1rotate/post/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/rotateProjectToken/parameter/path/projectId",
@@ -6125,7 +6125,7 @@
     {
       "key": "team#operation/startDomainDkimUpgrade/parameter/path/domainId",
       "source_pointer": "/paths/~1domains~1{domainId}~1dkim~1upgrade/post/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/testWebhook/parameter/path/webhookId",

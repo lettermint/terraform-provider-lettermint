@@ -130,6 +130,7 @@ func knownDomainState(projectIDs types.Set) domainResourceModel {
 		Domain:          types.StringValue("example.com"),
 		DKIMMode:        types.StringValue("managed_cname"),
 		RotationReady:   types.BoolValue(false),
+		DKIMTransition:  types.ObjectNull(domainDKIMTransitionObjectType().AttrTypes),
 		StatusChangedAt: types.StringNull(),
 		DNSRecords: types.ListValueMust(domainDNSRecordObjectType(), []attr.Value{
 			domainDNSRecordValue(lettermint.DomainDnsRecordData{ID: "record-1"}),
@@ -186,6 +187,7 @@ func TestDomainCreateAssignsProjects(t *testing.T) {
 				Domain:          types.StringValue("example.com"),
 				DKIMMode:        types.StringUnknown(),
 				RotationReady:   types.BoolUnknown(),
+				DKIMTransition:  types.ObjectUnknown(domainDKIMTransitionObjectType().AttrTypes),
 				StatusChangedAt: types.StringUnknown(),
 				DNSRecords:      types.ListUnknown(domainDNSRecordObjectType()),
 				ProjectIDs:      testCase.projectIDs,
@@ -251,6 +253,7 @@ func TestDomainCreateKeepsDomainWhenAssignmentFails(t *testing.T) {
 		Domain:          types.StringValue("example.com"),
 		DKIMMode:        types.StringUnknown(),
 		RotationReady:   types.BoolUnknown(),
+		DKIMTransition:  types.ObjectUnknown(domainDKIMTransitionObjectType().AttrTypes),
 		StatusChangedAt: types.StringUnknown(),
 		DNSRecords:      types.ListUnknown(domainDNSRecordObjectType()),
 		ProjectIDs:      projectIDSet(testProjectA),
@@ -411,6 +414,7 @@ func TestDomainUpdateProjects(t *testing.T) {
 			planned.DKIMMode = types.StringUnknown()
 			planned.RotationReady = types.BoolUnknown()
 			planned.StatusChangedAt = types.StringUnknown()
+			planned.DKIMTransition = types.ObjectUnknown(domainDKIMTransitionObjectType().AttrTypes)
 			plan := tfsdk.Plan{Schema: schemaResponse.Schema}
 			if diags := plan.Set(context.Background(), &planned); diags.HasError() {
 				t.Fatalf("plan diagnostics = %v", diags)
@@ -444,7 +448,7 @@ func TestDomainUpdateProjects(t *testing.T) {
 			if diags := response.State.Get(context.Background(), &actual); diags.HasError() {
 				t.Fatalf("state diagnostics = %v", diags)
 			}
-			if actual.DKIMMode.IsUnknown() || actual.RotationReady.IsUnknown() || actual.StatusChangedAt.IsUnknown() {
+			if actual.DKIMMode.IsUnknown() || actual.RotationReady.IsUnknown() || actual.StatusChangedAt.IsUnknown() || actual.DKIMTransition.IsUnknown() {
 				t.Fatalf("state has unknown values: %#v", actual)
 			}
 			if domainDNSRecordID(t, actual.DNSRecords) != "record-1" {

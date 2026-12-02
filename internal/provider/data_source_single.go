@@ -44,6 +44,7 @@ type domainDataSourceModel struct {
 	Domain          types.String `tfsdk:"domain"`
 	DKIMMode        types.String `tfsdk:"dkim_mode"`
 	RotationReady   types.Bool   `tfsdk:"rotation_ready"`
+	DKIMTransition  types.Object `tfsdk:"dkim_transition"`
 	StatusChangedAt types.String `tfsdk:"status_changed_at"`
 	CreatedAt       types.String `tfsdk:"created_at"`
 }
@@ -153,6 +154,11 @@ func (d *domainDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 	resp.Schema = schema.Schema{Description: "Read one Lettermint domain. The provider does not request DNS record includes.", Attributes: map[string]schema.Attribute{
 		"id": schema.StringAttribute{Required: true}, "domain": schema.StringAttribute{Computed: true}, "dkim_mode": schema.StringAttribute{Computed: true},
 		"rotation_ready": schema.BoolAttribute{Computed: true}, "status_changed_at": schema.StringAttribute{Computed: true}, "created_at": schema.StringAttribute{Computed: true},
+		"dkim_transition": schema.SingleNestedAttribute{Computed: true, Description: dkimTransitionDescription, Attributes: map[string]schema.Attribute{
+			"type":            schema.StringAttribute{Computed: true, Description: dkimTransitionTypeDescription},
+			"state":           schema.StringAttribute{Computed: true, Description: dkimTransitionStateDescription},
+			"completes_after": schema.StringAttribute{Computed: true, Description: dkimTransitionCompletesAfterDescription},
+		}},
 	}}
 }
 func (d *domainDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
@@ -167,7 +173,7 @@ func (d *domainDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 		return
 	}
 	domain := *result
-	state := domainDataSourceModel{ID: stringValue(domain.ID), Domain: stringValue(domain.Domain), DKIMMode: stringValue(string(domain.DkimMode)), RotationReady: types.BoolValue(domain.RotationReady), StatusChangedAt: nullableString(domain.StatusChangedAt), CreatedAt: stringValue(domain.CreatedAt)}
+	state := domainDataSourceModel{ID: stringValue(domain.ID), Domain: stringValue(domain.Domain), DKIMMode: stringValue(string(domain.DkimMode)), RotationReady: types.BoolValue(domain.RotationReady), DKIMTransition: domainDKIMTransitionValue(domain.DkimTransition), StatusChangedAt: nullableString(domain.StatusChangedAt), CreatedAt: stringValue(domain.CreatedAt)}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 

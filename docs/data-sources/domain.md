@@ -25,7 +25,17 @@ data "lettermint_domain" "example" {
 
 - `created_at` (String)
 - `dkim_mode` (String)
+- `dkim_transition` (Attributes) The DKIM upgrade or key rotation that is in progress. Null when there is none. This value also shows an upgrade or rotation that started outside Terraform, or that Lettermint started on its schedule. (see [below for nested schema](#nestedatt--dkim_transition))
 - `domain` (String)
 - `id` (String) The ID of this resource.
 - `rotation_ready` (Boolean)
 - `status_changed_at` (String)
+
+<a id="nestedatt--dkim_transition"></a>
+### Nested Schema for `dkim_transition`
+
+Read-Only:
+
+- `completes_after` (String) When the grace period can end. Null until the grace period starts.
+- `state` (String) Where the upgrade or rotation is. `preparing`: Lettermint is publishing the new key. `awaiting_dns`: add the DKIM CNAME records that the domain lists. `ready_to_activate`: both CNAME records are verified, so the upgrade can be activated. `grace_period`: both keys are published, and the change completes at `completes_after`. `needs_attention`: the rotation is paused until a DKIM CNAME record verifies again.
+- `type` (String) `legacy_upgrade` moves a `legacy_txt` domain to managed DKIM. `rotation` replaces a managed DKIM key.

@@ -174,6 +174,10 @@ func (p *lettermintProvider) Actions(_ context.Context) []func() action.Action {
 		NewVerifyDomainDNSRecordAction,
 		NewVerifyRouteInboundDomainAction,
 		NewVerifyProjectTrackingDomainAction,
+		NewStartDomainDKIMUpgradeAction,
+		NewActivateDomainDKIMUpgradeAction,
+		NewCancelDomainDKIMUpgradeAction,
+		NewRotateDomainDKIMKeyAction,
 	}
 }
 

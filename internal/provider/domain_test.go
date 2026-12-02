@@ -129,6 +129,7 @@ func TestDomainCreateResponseDNSRecords(t *testing.T) {
 				Domain:          types.StringValue("example.com"),
 				DKIMMode:        types.StringUnknown(),
 				RotationReady:   types.BoolUnknown(),
+				DKIMTransition:  types.ObjectUnknown(domainDKIMTransitionObjectType().AttrTypes),
 				StatusChangedAt: types.StringUnknown(),
 				DNSRecords:      types.ListUnknown(domainDNSRecordObjectType()),
 				ProjectIDs:      types.SetNull(types.StringType),
