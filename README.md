@@ -60,7 +60,7 @@ resource "lettermint_domain" "example" {
 }
 ```
 
-The project `api_token` and webhook `secret` are sensitive values that the API returns only during creation. Store them securely. An import cannot recover them.
+The project `api_token`, the webhook `secret`, and the `token` of `lettermint_team_api_token` and `lettermint_project_api_token` are sensitive values that the API returns only during creation. Store them securely. An import cannot recover them.
 
 ## Resources
 
@@ -73,6 +73,8 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_team_role`](docs/resources/team_role.md) manages a custom team role.
 - [`lettermint_team_invite`](docs/resources/team_invite.md) invites a person to the team and never sends the invitation again on its own.
 - [`lettermint_team_member`](docs/resources/team_member.md) manages the role and project access of an existing team member. By default, destroy does not remove the person from the team.
+- [`lettermint_team_api_token`](docs/resources/team_api_token.md) manages a Team API token.
+- [`lettermint_project_api_token`](docs/resources/project_api_token.md) manages an additional Project API token.
 
 ## Data Sources
 
@@ -85,6 +87,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_team_roles`](docs/data-sources/team_roles.md) reads the built-in and custom team roles.
 - [`lettermint_team_invites`](docs/data-sources/team_invites.md) reads the pending team invites.
 - [`lettermint_team_members`](docs/data-sources/team_members.md) reads the team members with their role and project access.
+- [`lettermint_team_api_tokens`](docs/data-sources/team_api_tokens.md) and [`lettermint_project_api_tokens`](docs/data-sources/project_api_tokens.md) list API tokens without their values.
 
 ## Actions
 
