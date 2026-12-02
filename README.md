@@ -69,6 +69,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_route`](docs/resources/route.md) manages a route and its inbound settings.
 - [`lettermint_webhook`](docs/resources/webhook.md) manages a route-scoped webhook.
 - [`lettermint_route_inbound_rule`](docs/resources/route_inbound_rule.md) manages an inbound rule of an inbound route.
+- [`lettermint_project_tracking_domain`](docs/resources/project_tracking_domain.md) manages the custom tracking domain of a project. See the [tracking domain guide](docs/guides/tracking-domain.md).
 
 ## Data Sources
 
@@ -84,6 +85,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_verify_domain_dns`](docs/actions/verify_domain_dns.md) verifies all DNS records for a domain.
 - [`lettermint_verify_domain_dns_record`](docs/actions/verify_domain_dns_record.md) verifies one DNS record.
 - [`lettermint_verify_route_inbound_domain`](docs/actions/verify_route_inbound_domain.md) verifies a route inbound domain.
+- [`lettermint_verify_project_tracking_domain`](docs/actions/verify_project_tracking_domain.md) verifies the CNAME record of a project tracking domain.
 
 Terraform actions require Terraform 1.14 or later.
 

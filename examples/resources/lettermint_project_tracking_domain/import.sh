@@ -1,0 +1,1 @@
+terraform import lettermint_project_tracking_domain.application 00000000-0000-4000-8000-000000000000

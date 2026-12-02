@@ -36,6 +36,7 @@ type projectDataSourceModel struct {
 	TokenLastUsedIP    types.String `tfsdk:"token_last_used_ip"`
 	CreatedAt          types.String `tfsdk:"created_at"`
 	UpdatedAt          types.String `tfsdk:"updated_at"`
+	TrackingDomain     types.Object `tfsdk:"tracking_domain"`
 }
 
 type domainDataSourceModel struct {
@@ -112,6 +113,18 @@ func (d *projectDataSource) Schema(_ context.Context, _ datasource.SchemaRequest
 		"redact_email_content": schema.BoolAttribute{Computed: true}, "default_route_id": schema.StringAttribute{Computed: true},
 		"token_generated_at": schema.StringAttribute{Computed: true}, "token_last_used_at": schema.StringAttribute{Computed: true}, "token_last_used_ip": schema.StringAttribute{Computed: true},
 		"created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true},
+		"tracking_domain": schema.SingleNestedAttribute{
+			Computed:    true,
+			Description: "The custom tracking domain of the project. `domain` is null when the project uses the Lettermint tracking domain.",
+			Attributes: map[string]schema.Attribute{
+				"domain":               schema.StringAttribute{Computed: true, Description: "Custom tracking domain."},
+				"cname_target":         schema.StringAttribute{Computed: true, Description: "The host name that the domain must have a CNAME record for."},
+				"verified":             schema.BoolAttribute{Computed: true, Description: "Whether the CNAME record of the domain points to `cname_target`."},
+				"active":               schema.BoolAttribute{Computed: true, Description: "Whether tracking links use the domain."},
+				"verified_at":          schema.StringAttribute{Computed: true, Description: "Verification time."},
+				"last_verification_at": schema.StringAttribute{Computed: true, Description: "When Lettermint last checked the CNAME record."},
+			},
+		},
 	}}
 }
 func (d *projectDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
@@ -126,7 +139,7 @@ func (d *projectDataSource) Read(ctx context.Context, req datasource.ReadRequest
 		return
 	}
 	project := *result
-	state := projectDataSourceModel{ID: stringValue(project.ID), Name: stringValue(project.Name), SMTPEnabled: types.BoolValue(project.SMTPEnabled), RedactEmailContent: types.BoolValue(project.RedactEmailContent), DefaultRouteID: nullableString(project.DefaultRouteID), TokenGeneratedAt: nullableString(project.TokenGeneratedAt), TokenLastUsedAt: nullableString(project.TokenLastUsedAt), TokenLastUsedIP: nullableString(project.TokenLastUsedIP), CreatedAt: stringValue(project.CreatedAt), UpdatedAt: stringValue(project.UpdatedAt)}
+	state := projectDataSourceModel{ID: stringValue(project.ID), Name: stringValue(project.Name), SMTPEnabled: types.BoolValue(project.SMTPEnabled), RedactEmailContent: types.BoolValue(project.RedactEmailContent), DefaultRouteID: nullableString(project.DefaultRouteID), TokenGeneratedAt: nullableString(project.TokenGeneratedAt), TokenLastUsedAt: nullableString(project.TokenLastUsedAt), TokenLastUsedIP: nullableString(project.TokenLastUsedIP), CreatedAt: stringValue(project.CreatedAt), UpdatedAt: stringValue(project.UpdatedAt), TrackingDomain: projectTrackingDomainObject(project.TrackingDomain)}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 

@@ -149,6 +149,7 @@ func (p *lettermintProvider) Resources(_ context.Context) []func() resource.Reso
 		NewRouteResource,
 		NewWebhookResource,
 		NewRouteInboundRuleResource,
+		NewProjectTrackingDomainResource,
 	}
 }
 
@@ -172,6 +173,7 @@ func (p *lettermintProvider) Actions(_ context.Context) []func() action.Action {
 		NewVerifyDomainDNSAction,
 		NewVerifyDomainDNSRecordAction,
 		NewVerifyRouteInboundDomainAction,
+		NewVerifyProjectTrackingDomainAction,
 	}
 }
 

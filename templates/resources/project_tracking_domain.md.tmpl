@@ -1,0 +1,40 @@
+---
+page_title: "lettermint_project_tracking_domain Resource - lettermint"
+subcategory: ""
+description: |-
+  Manage the custom tracking domain of a Lettermint project.
+---
+
+# lettermint_project_tracking_domain (Resource)
+
+Manage the custom tracking domain of a Lettermint project. Open and click tracking links use this domain instead of the Lettermint tracking domain. A project has at most one custom tracking domain. Custom tracking domains require a plan that includes them.
+
+## Example Usage
+
+{{ tffile "examples/resources/lettermint_project_tracking_domain/resource.tf" }}
+
+## DNS and Verification
+
+Create a CNAME record for `domain` that points to `cname_target`. Lettermint checks the record in the background. To check it now, invoke the `lettermint_verify_project_tracking_domain` action. See the [tracking domain guide](../guides/tracking-domain.md) for the complete flow.
+
+Tracking links keep using the Lettermint tracking domain until the domain is verified. `active` shows whether tracking links use the domain. The next refresh reads `verified`, `active`, `verified_at`, and `last_verification_at` again.
+
+## Changes
+
+A change to `domain` updates the resource in place. Lettermint replaces the domain of the project, and the new domain needs its own CNAME record and verification. A domain that another project in your team already uses keeps its verification. Lettermint rejects a domain that another team uses.
+
+Lettermint stores the domain in lower case. The provider keeps the spelling from your configuration when it differs only in case.
+
+A change to `project_id` replaces the resource.
+
+When you create this resource for a project that already has a custom tracking domain, Lettermint replaces that domain. Import the existing domain first to keep it.
+
+When you destroy this resource, tracking links of the project use the Lettermint tracking domain again. Other projects in your team that use the same domain keep it. When the custom tracking domain is removed outside Terraform, the next plan creates it again.
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+Import the custom tracking domain with the project ID:
+
+{{ codefile "shell" "examples/resources/lettermint_project_tracking_domain/import.sh" }}
