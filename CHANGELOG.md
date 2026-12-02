@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.1 - 2026-12-02
+
+### What's Changed
+
+* ci: bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/lettermint/terraform-provider-lettermint/pull/16
+* ci: bump actions/setup-go from 7.0.0 to 7.1.0 by @dependabot[bot] in https://github.com/lettermint/terraform-provider-lettermint/pull/15
+* deps: bump github.com/lettermint/lettermint-go/v3 from 3.1.0 to 3.3.0 by @dependabot[bot] in https://github.com/lettermint/terraform-provider-lettermint/pull/13
+
+**Full Changelog**: https://github.com/lettermint/terraform-provider-lettermint/compare/v1.3.0...v1.4.0
+
 ## v1.2.0 - 2026-10-14
 
 ### What's Changed
