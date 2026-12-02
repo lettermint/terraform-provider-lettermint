@@ -109,7 +109,7 @@
       "method": "POST",
       "path": "/team/invites",
       "operation_id": "createTeamInvite",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#createTeamRole",
@@ -193,7 +193,7 @@
       "method": "DELETE",
       "path": "/team/invites/{inviteId}",
       "operation_id": "deleteTeamInvite",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteTeamMember",
@@ -305,7 +305,7 @@
       "method": "GET",
       "path": "/team/invites/{inviteId}",
       "operation_id": "getTeamInvite",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#getTeamMember",
@@ -417,7 +417,7 @@
       "method": "GET",
       "path": "/team/invites",
       "operation_id": "listTeamInvites",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#listTeamMembers",
@@ -592,7 +592,7 @@
       "method": "PUT",
       "path": "/team/invites/{inviteId}",
       "operation_id": "updateTeamInvite",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#updateTeamMemberAssignment",
@@ -1790,27 +1790,27 @@
     {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/email",
       "source_pointer": "/components/schemas/CreateTeamInviteData/properties/email",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/project_access",
       "source_pointer": "/components/schemas/CreateTeamInviteData/properties/project_access",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/project_access/properties/project_ids",
       "source_pointer": "/components/schemas/CreateTeamInviteData/properties/project_access/properties/project_ids",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/project_access/properties/scope",
       "source_pointer": "/components/schemas/CreateTeamInviteData/properties/project_access/properties/scope",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamInviteData/properties/role_id",
       "source_pointer": "/components/schemas/CreateTeamInviteData/properties/role_id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/CreateTeamRoleData/properties/description",
@@ -4055,37 +4055,37 @@
     {
       "key": "team#/components/schemas/TeamInviteData/properties/created_at",
       "source_pointer": "/components/schemas/TeamInviteData/properties/created_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamInviteData/properties/email",
       "source_pointer": "/components/schemas/TeamInviteData/properties/email",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamInviteData/properties/id",
       "source_pointer": "/components/schemas/TeamInviteData/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamInviteData/properties/project_access",
       "source_pointer": "/components/schemas/TeamInviteData/properties/project_access",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamInviteData/properties/role",
       "source_pointer": "/components/schemas/TeamInviteData/properties/role",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamInviteData/properties/role/properties/id",
       "source_pointer": "/components/schemas/TeamInviteData/properties/role/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamInviteData/properties/role/properties/name",
       "source_pointer": "/components/schemas/TeamInviteData/properties/role/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/email",
@@ -4130,22 +4130,22 @@
     {
       "key": "team#/components/schemas/TeamMemberProjectAccessData/properties/projects",
       "source_pointer": "/components/schemas/TeamMemberProjectAccessData/properties/projects",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberProjectAccessData/properties/projects/items/properties/id",
       "source_pointer": "/components/schemas/TeamMemberProjectAccessData/properties/projects/items/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberProjectAccessData/properties/projects/items/properties/name",
       "source_pointer": "/components/schemas/TeamMemberProjectAccessData/properties/projects/items/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberProjectAccessData/properties/scope",
       "source_pointer": "/components/schemas/TeamMemberProjectAccessData/properties/scope",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMutationResponse/properties/data",
@@ -4405,27 +4405,27 @@
     {
       "key": "team#/components/schemas/UpdateTeamInviteData/properties/email",
       "source_pointer": "/components/schemas/UpdateTeamInviteData/properties/email",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamInviteData/properties/project_access",
       "source_pointer": "/components/schemas/UpdateTeamInviteData/properties/project_access",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamInviteData/properties/project_access/properties/project_ids",
       "source_pointer": "/components/schemas/UpdateTeamInviteData/properties/project_access/properties/project_ids",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamInviteData/properties/project_access/properties/scope",
       "source_pointer": "/components/schemas/UpdateTeamInviteData/properties/project_access/properties/scope",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamInviteData/properties/role_id",
       "source_pointer": "/components/schemas/UpdateTeamInviteData/properties/role_id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access",
@@ -5515,7 +5515,7 @@
     {
       "key": "team#operation/deleteTeamInvite/parameter/path/inviteId",
       "source_pointer": "/paths/~1team~1invites~1{inviteId}/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteTeamMember/parameter/path/userId",
@@ -5635,7 +5635,7 @@
     {
       "key": "team#operation/getTeamInvite/parameter/path/inviteId",
       "source_pointer": "/paths/~1team~1invites~1{inviteId}/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/getTeamMember/parameter/path/userId",
@@ -5965,12 +5965,12 @@
     {
       "key": "team#operation/listTeamInvites/parameter/query/page[cursor]",
       "source_pointer": "/paths/~1team~1invites/get/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamInvites/parameter/query/page[size]",
       "source_pointer": "/paths/~1team~1invites/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamMembers/parameter/query/filter[project_id]",
@@ -6175,7 +6175,7 @@
     {
       "key": "team#operation/updateTeamInvite/parameter/path/inviteId",
       "source_pointer": "/paths/~1team~1invites~1{inviteId}/put/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateTeamMemberAssignment/parameter/path/userId",

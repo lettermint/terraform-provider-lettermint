@@ -7,6 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/lettermint/lettermint-go/v3"
 )
 
 type teamRolesDataSource struct{ client *clientData }
@@ -58,6 +59,62 @@ func (d *teamRolesDataSource) Read(ctx context.Context, _ datasource.ReadRequest
 			systemKey = types.StringValue(string(*role.SystemKey))
 		}
 		config.Roles = append(config.Roles, teamRoleListModel{ID: stringValue(role.ID), Name: stringValue(role.Name), Description: optionalString(role.Description), SystemKey: systemKey, Permissions: types.ListValueMust(types.StringType, permissions), Assignable: types.BoolValue(role.Assignable)})
+	}
+	resp.Diagnostics.Append(resp.State.Set(ctx, &config)...)
+}
+
+type teamInvitesDataSource struct{ client *clientData }
+
+type teamInvitesDataSourceModel struct {
+	PageSize types.Int64           `tfsdk:"page_size"`
+	Invites  []teamInviteListModel `tfsdk:"invites"`
+}
+type teamInviteListModel struct {
+	ID           types.String             `tfsdk:"id"`
+	Email        types.String             `tfsdk:"email"`
+	RoleID       types.String             `tfsdk:"role_id"`
+	RoleName     types.String             `tfsdk:"role_name"`
+	ProjectScope types.String             `tfsdk:"project_scope"`
+	Projects     []teamAccessProjectModel `tfsdk:"projects"`
+	CreatedAt    types.String             `tfsdk:"created_at"`
+}
+
+func NewTeamInvitesDataSource() datasource.DataSource { return &teamInvitesDataSource{} }
+
+func teamAccessProjectsAttribute() schema.ListNestedAttribute {
+	return schema.ListNestedAttribute{Computed: true, Description: "Projects selected for the `selected` scope.", NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
+		"id": schema.StringAttribute{Computed: true}, "name": schema.StringAttribute{Computed: true},
+	}}}
+}
+
+func (d *teamInvitesDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_team_invites"
+}
+func (d *teamInvitesDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
+	configureDataSource(req.ProviderData, &d.client, resp)
+}
+func (d *teamInvitesDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+	resp.Schema = schema.Schema{Description: "List the pending invitations of the Lettermint team. Accepted and revoked invites are not listed.", Attributes: map[string]schema.Attribute{
+		"page_size": pageSizeAttribute(),
+		"invites": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
+			"id": schema.StringAttribute{Computed: true}, "email": schema.StringAttribute{Computed: true}, "role_id": schema.StringAttribute{Computed: true}, "role_name": schema.StringAttribute{Computed: true},
+			"project_scope": schema.StringAttribute{Computed: true, Description: "Project access scope: all or selected."}, "projects": teamAccessProjectsAttribute(), "created_at": schema.StringAttribute{Computed: true},
+		}}},
+	}}
+}
+func (d *teamInvitesDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	var config teamInvitesDataSourceModel
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	config.Invites = []teamInviteListModel{}
+	for item, err := range d.client.Team.Invites.Iterate(ctx, &lettermint.ListTeamInvitesQuery{PageSize: queryInt(config.PageSize)}) {
+		if err != nil {
+			appendClientDiagnostic(&resp.Diagnostics, "Cannot list team invites", err)
+			return
+		}
+		config.Invites = append(config.Invites, teamInviteListModel{ID: stringValue(item.ID), Email: stringValue(item.Email), RoleID: stringValue(item.Role.ID), RoleName: stringValue(item.Role.Name), ProjectScope: stringValue(string(item.ProjectAccess.Scope)), Projects: teamAccessProjects(item.ProjectAccess), CreatedAt: stringValue(item.CreatedAt)})
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &config)...)
 }

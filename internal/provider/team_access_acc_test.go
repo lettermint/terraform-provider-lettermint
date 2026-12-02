@@ -23,14 +23,17 @@ const (
 	testAccOwnerRoleID  = "00000000-0000-4000-8000-000000000110"
 	testAccMemberRoleID = "00000000-0000-4000-8000-000000000111"
 	testAccCustomRoleID = "00000000-0000-4000-8000-000000000112"
+	testAccInviteID     = "00000000-0000-4000-8000-000000000210"
 )
 
 // teamAccessAcceptanceAPI is a fake Team API for roles, invites, and members.
 type teamAccessAcceptanceAPI struct {
-	t       *testing.T
-	mu      sync.Mutex
-	role    map[string]any
-	deletes []string
+	t           *testing.T
+	mu          sync.Mutex
+	role        map[string]any
+	invite      map[string]any
+	invitePosts int
+	deletes     []string
 }
 
 func newTeamAccessAcceptanceAPI(t *testing.T) *teamAccessAcceptanceAPI {
@@ -88,6 +91,31 @@ func (a *teamAccessAcceptanceAPI) RoundTrip(request *http.Request) (*http.Respon
 		a.deletes = append(a.deletes, "role?"+request.URL.RawQuery)
 		a.role = nil
 		return apiResponse(request, http.StatusOK, map[string]any{"message": "Role deleted."})
+
+	case request.Method == http.MethodGet && path == "/v1/team/invites":
+		invites := []any{}
+		if a.invite != nil {
+			invites = append(invites, a.invite)
+		}
+		return apiResponse(request, http.StatusOK, map[string]any{"data": invites, "path": nil, "per_page": 30, "next_cursor": nil, "next_page_url": nil, "prev_cursor": nil, "prev_page_url": nil})
+	case request.Method == http.MethodPost && path == "/v1/team/invites":
+		body := requestJSON(request)
+		a.expectBody(body, map[string]any{"email": "jane@example.com", "role_id": testAccMemberRoleID, "project_access": map[string]any{"scope": "all"}})
+		a.invitePosts++
+		a.invite = map[string]any{
+			"id": testAccInviteID, "email": body["email"], "role": map[string]any{"id": testAccMemberRoleID, "name": "Member"},
+			"project_access": map[string]any{"scope": "all", "projects": []any{}}, "created_at": "2026-09-29T00:00:00Z",
+		}
+		return apiResponse(request, http.StatusCreated, a.invite)
+	case request.Method == http.MethodGet && path == "/v1/team/invites/"+testAccInviteID:
+		if a.invite == nil {
+			return apiResponse(request, http.StatusNotFound, map[string]any{"message": "Not found."})
+		}
+		return apiResponse(request, http.StatusOK, a.invite)
+	case request.Method == http.MethodDelete && path == "/v1/team/invites/"+testAccInviteID:
+		a.deletes = append(a.deletes, "invite")
+		a.invite = nil
+		return apiResponse(request, http.StatusOK, map[string]any{"message": "Team invite revoked successfully."})
 	default:
 		return apiResponse(request, http.StatusNotFound, map[string]any{"message": fmt.Sprintf("No acceptance fixture for %s %s", request.Method, path)})
 	}
@@ -111,6 +139,19 @@ func (a *teamAccessAcceptanceAPI) empty() bool {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	return a.role == nil
+}
+
+// acceptInvite removes the pending invite, as an accepted invitation does.
+func (a *teamAccessAcceptanceAPI) acceptInvite() {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	a.invite = nil
+}
+
+func (a *teamAccessAcceptanceAPI) invitationsSent() int {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.invitePosts
 }
 
 func (a *teamAccessAcceptanceAPI) deleteRequests() []string {
@@ -205,6 +246,10 @@ resource "lettermint_team_role" "test" {
 }
 `
 	}
+	return teamAccessAcceptanceProvider() + role
+}
+
+func teamAccessAcceptanceProvider() string {
 	return strings.TrimSpace(`
 provider "lettermint" {
   team_token = "test-token"
@@ -214,6 +259,81 @@ data "lettermint_team_roles" "all" {}
 
 locals {
   member_role_id = one([for role in data.lettermint_team_roles.all.roles : role.id if role.system_key == "member"])
+  owner_role_id  = one([for role in data.lettermint_team_roles.all.roles : role.id if role.system_key == "owner"])
 }
-` + role)
+`) + "\n"
+}
+
+func TestAccTeamInviteIsNotSentAgainAfterAcceptance(t *testing.T) {
+	if os.Getenv("TF_ACC") != "1" {
+		t.Skip("set TF_ACC=1 to run acceptance tests")
+	}
+
+	api := newTeamAccessAcceptanceAPI(t)
+	inviteConfig := func(roleID string) string {
+		return teamAccessAcceptanceProvider() + `
+resource "lettermint_team_invite" "test" {
+  email         = "jane@example.com"
+  role_id       = ` + roleID + `
+  project_scope = "all"
+}
+
+data "lettermint_team_invites" "pending" {
+  depends_on = [lettermint_team_invite.test]
+}
+`
+	}
+	oneInvitation := func(*terraform.State) error {
+		if sent := api.invitationsSent(); sent != 1 {
+			return fmt.Errorf("invitations sent = %d, want 1", sent)
+		}
+		return nil
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: teamAccessProviderFactories(api),
+		TerraformVersionChecks: []tfversion.TerraformVersionCheck{
+			tfversion.SkipBelow(tfversion.Version1_14_0),
+		},
+		CheckDestroy: func(state *terraform.State) error {
+			if deletes := api.deleteRequests(); len(deletes) != 0 {
+				return fmt.Errorf("delete requests = %v, want none for an accepted invite", deletes)
+			}
+			return oneInvitation(state)
+		},
+		Steps: []resource.TestStep{
+			{
+				Config: inviteConfig("local.member_role_id"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("lettermint_team_invite.test", "id", testAccInviteID),
+					resource.TestCheckResourceAttr("lettermint_team_invite.test", "pending", "true"),
+					resource.TestCheckResourceAttr("lettermint_team_invite.test", "role_name", "Member"),
+					resource.TestCheckNoResourceAttr("lettermint_team_invite.test", "project_ids"),
+					resource.TestCheckResourceAttr("data.lettermint_team_invites.pending", "invites.0.email", "jane@example.com"),
+					oneInvitation,
+				),
+			},
+			{
+				ResourceName:      "lettermint_team_invite.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			{
+				PreConfig: api.acceptInvite,
+				Config:    inviteConfig("local.member_role_id"),
+				PlanOnly:  true,
+			},
+			{
+				Config: inviteConfig("local.member_role_id"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("lettermint_team_invite.test", "pending", "false"),
+					resource.TestCheckResourceAttr("lettermint_team_invite.test", "email", "jane@example.com"),
+					oneInvitation,
+				),
+			},
+			{
+				Config:      inviteConfig("local.owner_role_id"),
+				ExpectError: regexp.MustCompile(`no longer pending`),
+			},
+		},
+	})
 }
