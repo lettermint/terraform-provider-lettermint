@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.4.0 - 2026-12-03
+
+### What's Changed
+
+* deps: bump lettermint-go to v3.4.0 and refresh the Team API spec by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/19
+* feat(routes): expose the inbound MX hostname and inbound mail settings by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/20
+* feat(routes): manage inbound rules by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/21
+* feat(projects): manage the custom tracking domain by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/22
+* feat(domains): upgrade and rotate DKIM keys with actions by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/23
+* feat(team): manage custom team roles by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/24
+* feat(team): manage team invites by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/25
+* feat(team): manage team member assignments by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/26
+* feat(tokens): manage Team and project API tokens by @bjarn in https://github.com/lettermint/terraform-provider-lettermint/pull/27
+
+**Full Changelog**: https://github.com/lettermint/terraform-provider-lettermint/compare/v1.3.1...v1.4.0
+
 ## v1.3.1 - 2026-12-02
 
 ### What's Changed
