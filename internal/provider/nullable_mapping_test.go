@@ -21,8 +21,15 @@ func TestRouteUpdateRequestSendsOnlyKnownValues(t *testing.T) {
 	}{
 		{
 			name:  "nothing known",
-			model: routeResourceModel{TrackOpens: types.BoolUnknown(), TLS: types.StringNull(), InboundDomain: types.StringUnknown(), InboundSpamThreshold: types.Float64Null()},
+			model: routeResourceModel{TrackOpens: types.BoolUnknown(), TLS: types.StringNull(), InboundDomain: types.StringUnknown(), InboundSpamThreshold: types.Float64Null(), InboundUnmatchedAction: types.StringUnknown(), InboundQuarantineMalware: types.BoolNull()},
 			want:  map[string]any{},
+		},
+		{
+			name:  "known unmatched action and malware quarantine",
+			model: routeResourceModel{InboundUnmatchedAction: types.StringValue("quarantine"), InboundQuarantineMalware: types.BoolValue(false), InboundDomain: types.StringUnknown()},
+			want: map[string]any{
+				"inbound_settings": map[string]any{"inbound_unmatched_action": "quarantine", "inbound_quarantine_malware": false},
+			},
 		},
 		{
 			name: "known settings and inbound settings",
@@ -73,7 +80,7 @@ func TestRouteModelReadsOptionalAndNullableFields(t *testing.T) {
 	t.Parallel()
 
 	var route lettermint.RouteData
-	if err := json.Unmarshal([]byte(`{"id":"route-1","inbound_address":null,"inbound_domain":"support.example.com","inbound_spam_threshold":0,"attachment_delivery":"url","settings":{"track_opens":false,"tls":"opportunistic"}}`), &route); err != nil {
+	if err := json.Unmarshal([]byte(`{"id":"route-1","inbound_address":null,"inbound_mx_hostname":"mx.example.test","inbound_domain":"support.example.com","inbound_spam_threshold":0,"inbound_unmatched_action":"reject","inbound_quarantine_malware":false,"attachment_delivery":"url","settings":{"track_opens":false,"tls":"opportunistic"}}`), &route); err != nil {
 		t.Fatal(err)
 	}
 	model := routeModelFromAPI(route)
@@ -82,6 +89,9 @@ func TestRouteModelReadsOptionalAndNullableFields(t *testing.T) {
 	}
 	if model.InboundSpamThreshold.IsNull() || model.InboundSpamThreshold.ValueFloat64() != 0 || model.AttachmentDelivery.ValueString() != "url" {
 		t.Fatalf("inbound settings = %#v", model)
+	}
+	if model.InboundMXHostname.ValueString() != "mx.example.test" || model.InboundUnmatchedAction.ValueString() != "reject" || model.InboundQuarantineMalware.IsNull() || model.InboundQuarantineMalware.ValueBool() {
+		t.Fatalf("inbound unmatched action and malware quarantine = %#v", model)
 	}
 	if model.TrackOpens.IsNull() || model.TrackOpens.ValueBool() || !model.TrackClicks.IsNull() || model.TLS.ValueString() != "opportunistic" {
 		t.Fatalf("settings = %#v", model)
@@ -92,7 +102,8 @@ func TestRouteModelReadsOptionalAndNullableFields(t *testing.T) {
 		t.Fatal(err)
 	}
 	model = routeModelFromAPI(withoutSettings)
-	if !model.TrackOpens.IsNull() || !model.TLS.IsNull() || !model.AttachmentDelivery.IsNull() || !model.InboundSpamThreshold.IsNull() {
+	if !model.TrackOpens.IsNull() || !model.TLS.IsNull() || !model.AttachmentDelivery.IsNull() || !model.InboundSpamThreshold.IsNull() ||
+		!model.InboundMXHostname.IsNull() || !model.InboundUnmatchedAction.IsNull() || !model.InboundQuarantineMalware.IsNull() {
 		t.Fatalf("absent settings = %#v", model)
 	}
 }

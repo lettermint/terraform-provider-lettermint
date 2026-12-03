@@ -33,7 +33,10 @@ type routeResourceModel struct {
 	InboundAddress               types.String  `tfsdk:"inbound_address"`
 	InboundDomain                types.String  `tfsdk:"inbound_domain"`
 	InboundDomainVerifiedAt      types.String  `tfsdk:"inbound_domain_verified_at"`
+	InboundMXHostname            types.String  `tfsdk:"inbound_mx_hostname"`
 	InboundSpamThreshold         types.Float64 `tfsdk:"inbound_spam_threshold"`
+	InboundUnmatchedAction       types.String  `tfsdk:"inbound_unmatched_action"`
+	InboundQuarantineMalware     types.Bool    `tfsdk:"inbound_quarantine_malware"`
 	AttachmentDelivery           types.String  `tfsdk:"attachment_delivery"`
 	TrackOpens                   types.Bool    `tfsdk:"track_opens"`
 	TrackClicks                  types.Bool    `tfsdk:"track_clicks"`
@@ -46,6 +49,14 @@ type routeResourceModel struct {
 	CreatedAt                    types.String  `tfsdk:"created_at"`
 	UpdatedAt                    types.String  `tfsdk:"updated_at"`
 }
+
+// Route attribute descriptions that the resource and the data source share.
+// They follow the Team API specification.
+const (
+	routeInboundMXHostnameDescription        = "Hostname of the MX record that receives the inbound mail of this route. Use it as the MX record target of the inbound domain."
+	routeInboundUnmatchedActionDescription   = "What happens to inbound messages that no inbound rule matches. `spam_filter` lets the spam threshold decide; `quarantine` holds them in quarantine; `reject` refuses them during the SMTP transaction with a 550 reply."
+	routeInboundQuarantineMalwareDescription = "Whether inbound messages that contain malware are held in quarantine. On by default. When off, they are processed like other messages, and the `message.inbound` webhook still names the malware."
+)
 
 func NewRouteResource() resource.Resource {
 	return &routeResource{}
@@ -76,6 +87,14 @@ func (r *routeResource) Schema(_ context.Context, _ resource.SchemaRequest, resp
 			"inbound_spam_threshold": schema.Float64Attribute{
 				Optional: true, Computed: true, Description: "Inbound spam threshold.",
 				Validators: []validator.Float64{float64validator.Between(0, 10)},
+			},
+			"inbound_mx_hostname": schema.StringAttribute{Computed: true, Description: routeInboundMXHostnameDescription},
+			"inbound_unmatched_action": schema.StringAttribute{
+				Optional: true, Computed: true, Description: routeInboundUnmatchedActionDescription + " Only accepted for inbound routes.",
+				Validators: enum("spam_filter", "quarantine", "reject"),
+			},
+			"inbound_quarantine_malware": schema.BoolAttribute{
+				Optional: true, Computed: true, Description: routeInboundQuarantineMalwareDescription + " Only accepted for inbound routes.",
 			},
 			"attachment_delivery":            schema.StringAttribute{Optional: true, Computed: true, Description: "Inbound attachment delivery mode.", Validators: enum("inline", "url")},
 			"track_opens":                    schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether open tracking is enabled."},
@@ -203,11 +222,13 @@ func routeUpdateRequest(model routeResourceModel) lettermint.UpdateRouteData {
 	}
 
 	inbound := lettermint.UpdateRouteInboundSettingsData{
-		InboundDomain:        knownString(model.InboundDomain),
-		InboundSpamThreshold: knownFloat64(model.InboundSpamThreshold),
-		AttachmentDelivery:   knownEnum[lettermint.AttachmentDelivery](model.AttachmentDelivery),
+		InboundDomain:            knownString(model.InboundDomain),
+		InboundSpamThreshold:     knownFloat64(model.InboundSpamThreshold),
+		InboundUnmatchedAction:   knownEnum[lettermint.InboundUnmatchedAction](model.InboundUnmatchedAction),
+		InboundQuarantineMalware: knownBool(model.InboundQuarantineMalware),
+		AttachmentDelivery:       knownEnum[lettermint.AttachmentDelivery](model.AttachmentDelivery),
 	}
-	if inbound.InboundDomain.IsSet() || inbound.InboundSpamThreshold.IsSet() || inbound.AttachmentDelivery.IsSet() {
+	if inbound.InboundDomain.IsSet() || inbound.InboundSpamThreshold.IsSet() || inbound.InboundUnmatchedAction.IsSet() || inbound.InboundQuarantineMalware.IsSet() || inbound.AttachmentDelivery.IsSet() {
 		request.InboundSettings = lettermint.Value(inbound)
 	}
 
@@ -225,14 +246,21 @@ func routeModelFromAPI(route lettermint.RouteData) routeResourceModel {
 		InboundAddress:          optionalString(route.InboundAddress),
 		InboundDomain:           optionalString(route.InboundDomain),
 		InboundDomainVerifiedAt: optionalString(route.InboundDomainVerifiedAt),
+		InboundMXHostname:       nullableString(route.InboundMXHostname),
 		InboundSpamThreshold:    optionalFloat64(route.InboundSpamThreshold),
 		CreatedAt:               stringValue(route.CreatedAt),
 		UpdatedAt:               stringValue(route.UpdatedAt),
 	}
+	model.InboundQuarantineMalware = optionalBool(route.InboundQuarantineMalware)
 	if route.AttachmentDelivery == nil || *route.AttachmentDelivery == "" {
 		model.AttachmentDelivery = types.StringNull()
 	} else {
 		model.AttachmentDelivery = stringValue(string(*route.AttachmentDelivery))
+	}
+	if route.InboundUnmatchedAction == nil || *route.InboundUnmatchedAction == "" {
+		model.InboundUnmatchedAction = types.StringNull()
+	} else {
+		model.InboundUnmatchedAction = stringValue(string(*route.InboundUnmatchedAction))
 	}
 	settings, _ := route.Settings.Get()
 	model.TrackOpens = optionalBool(settings.TrackOpens)

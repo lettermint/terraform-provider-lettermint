@@ -173,7 +173,7 @@
     "team#/components/schemas/RouteData/properties/inbound_address": "implemented",
     "team#/components/schemas/RouteData/properties/inbound_domain": "implemented",
     "team#/components/schemas/RouteData/properties/inbound_domain_verified_at": "implemented",
-    "team#/components/schemas/RouteData/properties/inbound_mx_hostname": "intentionally-excluded",
+    "team#/components/schemas/RouteData/properties/inbound_mx_hostname": "implemented",
     "team#/components/schemas/RouteData/properties/inbound_spam_threshold": "implemented",
     "team#/components/schemas/RouteData/properties/is_default": "implemented",
     "team#/components/schemas/RouteData/properties/name": "implemented",
@@ -332,6 +332,10 @@
     "team#operation/listWebhooks/parameter/query/sort": "implemented",
     "team#/components/schemas/DomainData/properties/projects": "implemented",
     "team#/components/schemas/DomainData/properties/projects/items/properties/id": "implemented",
-    "team#/components/schemas/UpdateDomainProjectsData/properties/project_ids": "implemented"
+    "team#/components/schemas/UpdateDomainProjectsData/properties/project_ids": "implemented",
+    "team#/components/schemas/RouteData/properties/inbound_quarantine_malware": "implemented",
+    "team#/components/schemas/RouteData/properties/inbound_unmatched_action": "implemented",
+    "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_quarantine_malware": "implemented",
+    "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action": "implemented"
   }
 }

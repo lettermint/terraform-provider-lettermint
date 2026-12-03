@@ -189,6 +189,7 @@ func routeDataSourceAttributes() map[string]schema.Attribute {
 		"name": schema.StringAttribute{Computed: true}, "route_type": schema.StringAttribute{Computed: true}, "is_default": schema.BoolAttribute{Computed: true},
 		"inbound_address": schema.StringAttribute{Computed: true}, "inbound_domain": schema.StringAttribute{Computed: true}, "inbound_domain_verified_at": schema.StringAttribute{Computed: true},
 		"inbound_spam_threshold": schema.Float64Attribute{Computed: true}, "attachment_delivery": schema.StringAttribute{Computed: true},
+		"inbound_mx_hostname": schema.StringAttribute{Computed: true, Description: routeInboundMXHostnameDescription}, "inbound_unmatched_action": schema.StringAttribute{Computed: true, Description: routeInboundUnmatchedActionDescription}, "inbound_quarantine_malware": schema.BoolAttribute{Computed: true, Description: routeInboundQuarantineMalwareDescription},
 		"track_opens": schema.BoolAttribute{Computed: true}, "track_clicks": schema.BoolAttribute{Computed: true}, "generate_plaintext_fallback": schema.BoolAttribute{Computed: true},
 		"suppress_auto_responders": schema.BoolAttribute{Computed: true}, "suppress_disposable_recipients": schema.BoolAttribute{Computed: true}, "tls": schema.StringAttribute{Computed: true},
 		"disable_hosted_unsubscribe": schema.BoolAttribute{Computed: true}, "redact_email_content": schema.BoolAttribute{Computed: true},

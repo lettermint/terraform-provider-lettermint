@@ -31,7 +31,10 @@ data "lettermint_route" "transactional" {
 - `inbound_address` (String)
 - `inbound_domain` (String)
 - `inbound_domain_verified_at` (String)
+- `inbound_mx_hostname` (String) Hostname of the MX record that receives the inbound mail of this route. Use it as the MX record target of the inbound domain.
+- `inbound_quarantine_malware` (Boolean) Whether inbound messages that contain malware are held in quarantine. On by default. When off, they are processed like other messages, and the `message.inbound` webhook still names the malware.
 - `inbound_spam_threshold` (Number)
+- `inbound_unmatched_action` (String) What happens to inbound messages that no inbound rule matches. `spam_filter` lets the spam threshold decide; `quarantine` holds them in quarantine; `reject` refuses them during the SMTP transaction with a 550 reply.
 - `is_default` (Boolean)
 - `name` (String)
 - `project_id` (String)
