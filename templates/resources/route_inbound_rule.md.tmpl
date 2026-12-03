@@ -1,0 +1,43 @@
+---
+page_title: "lettermint_route_inbound_rule Resource - lettermint"
+subcategory: ""
+description: |-
+  Manage an inbound rule of a Lettermint inbound route.
+---
+
+# lettermint_route_inbound_rule (Resource)
+
+Manage an inbound rule of a Lettermint inbound route.
+
+A rule applies one action to messages whose From address matches one of its senders. The rules of a route are checked in order, and the first rule that matches decides the message. Messages that no rule matches follow the action of the route for unmatched messages. A route has up to 50 rules and 1,000 senders together. A sender can be in only one rule with the same action.
+
+## Example Usage
+
+{{ tffile "examples/resources/lettermint_route_inbound_rule/resource.tf" }}
+
+## Rule Order
+
+`position` is the place of the rule in the order the rules are checked, from 1 (checked first). When a rule is added, moved or deleted, the API moves the other rules of the route to make room or to close the gap.
+
+- **Without `position`**, the provider adds the rule below the other rules and never moves it. When other rules change, Terraform records the new position in state without a plan difference.
+- **With `position`**, the provider puts the rule at that position. When the position changes outside the configuration, for example because another rule is added above it, the next plan moves the rule back.
+
+To manage the complete order of a route in Terraform, set `position` on every rule of the route, number the rules from 1 without gaps, and chain them with `depends_on` in that order, as the example shows. When you add or remove a rule, renumber the rules below it in the same change. A position larger than the number of rules on the route can show a difference on every plan.
+
+When other users or tools also change the order of a route, leave `position` unset. Otherwise Terraform moves its rules back on every apply.
+
+## Senders
+
+Each sender is an email address, which matches one address, or a domain, which matches the domain and all its subdomains. The API detects the type, and `sender_details` shows it. The API stores each sender in lowercase and each domain in its ASCII (punycode) form. The provider keeps the spelling of your configuration when it has the same stored form, so `Partner.Example` does not show a difference.
+
+`allow` skips the spam threshold, but only for senders that pass DMARC, or aligned DKIM or SPF. Other senders fall through to the next rule.
+
+`last_matched_at` changes when the rule matches an inbound message. Terraform records the new value in state without a plan difference.
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+{{ codefile "shell" "examples/resources/lettermint_route_inbound_rule/import.sh" }}
+
+An import stores `senders` in the form the API stores them. When your configuration uses another spelling, the next apply sends the senders once again.

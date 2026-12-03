@@ -31,11 +31,11 @@ func TestProviderSurfaceIsCurrentSDKSubset(t *testing.T) {
 	t.Parallel()
 
 	instance := New("test")().(*lettermintProvider)
-	if got := len(instance.Resources(context.Background())); got != 4 {
-		t.Fatalf("resource count = %d, want 4", got)
+	if got := len(instance.Resources(context.Background())); got != 5 {
+		t.Fatalf("resource count = %d, want 5", got)
 	}
-	if got := len(instance.DataSources(context.Background())); got != 9 {
-		t.Fatalf("data source count = %d, want 9", got)
+	if got := len(instance.DataSources(context.Background())); got != 10 {
+		t.Fatalf("data source count = %d, want 10", got)
 	}
 	if got := len(instance.Actions(context.Background())); got != 3 {
 		t.Fatalf("action count = %d, want 3", got)

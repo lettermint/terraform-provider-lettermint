@@ -101,10 +101,10 @@
     "team#updateTeamInvite": "intentionally-excluded",
     "team#deleteTeamInvite": "intentionally-excluded",
     "team#retryWebhookDelivery": "intentionally-excluded",
-    "team#listRouteInboundRules": "intentionally-excluded",
-    "team#createRouteInboundRule": "intentionally-excluded",
-    "team#updateRouteInboundRule": "intentionally-excluded",
-    "team#deleteRouteInboundRule": "intentionally-excluded"
+    "team#listRouteInboundRules": "implemented",
+    "team#createRouteInboundRule": "implemented",
+    "team#updateRouteInboundRule": "implemented",
+    "team#deleteRouteInboundRule": "implemented"
   },
   "field_status_overrides": {
     "team#/components/schemas/StoreWebhookData/properties/basic_auth": "implemented",
@@ -336,6 +336,22 @@
     "team#/components/schemas/RouteData/properties/inbound_quarantine_malware": "implemented",
     "team#/components/schemas/RouteData/properties/inbound_unmatched_action": "implemented",
     "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_quarantine_malware": "implemented",
-    "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action": "implemented"
+    "team#/components/schemas/UpdateRouteInboundSettingsData/properties/inbound_unmatched_action": "implemented",
+    "team#/components/schemas/CreateInboundRuleRequest/properties/action": "implemented",
+    "team#/components/schemas/CreateInboundRuleRequest/properties/position": "implemented",
+    "team#/components/schemas/CreateInboundRuleRequest/properties/senders": "implemented",
+    "team#/components/schemas/UpdateInboundRuleRequest/properties/action": "implemented",
+    "team#/components/schemas/UpdateInboundRuleRequest/properties/position": "implemented",
+    "team#/components/schemas/UpdateInboundRuleRequest/properties/senders": "implemented",
+    "team#/components/schemas/InboundRule/properties/action": "implemented",
+    "team#/components/schemas/InboundRule/properties/created_at": "implemented",
+    "team#/components/schemas/InboundRule/properties/id": "implemented",
+    "team#/components/schemas/InboundRule/properties/last_matched_at": "implemented",
+    "team#/components/schemas/InboundRule/properties/position": "implemented",
+    "team#/components/schemas/InboundRule/properties/senders": "implemented",
+    "team#/components/schemas/InboundRuleSender/properties/type": "implemented",
+    "team#/components/schemas/InboundRuleSender/properties/value": "implemented",
+    "team#/components/schemas/InboundRuleListResponse/properties/data": "implemented",
+    "team#/components/schemas/InboundRuleMutationResponse/properties/data": "implemented"
   }
 }

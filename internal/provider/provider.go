@@ -148,6 +148,7 @@ func (p *lettermintProvider) Resources(_ context.Context) []func() resource.Reso
 		NewDomainResource,
 		NewRouteResource,
 		NewWebhookResource,
+		NewRouteInboundRuleResource,
 	}
 }
 
@@ -162,6 +163,7 @@ func (p *lettermintProvider) DataSources(_ context.Context) []func() datasource.
 		NewRoutesDataSource,
 		NewWebhookDataSource,
 		NewWebhooksDataSource,
+		NewRouteInboundRulesDataSource,
 	}
 }
 
