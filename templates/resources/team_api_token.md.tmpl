@@ -1,0 +1,54 @@
+---
+page_title: "lettermint_team_api_token Resource - lettermint"
+subcategory: ""
+description: |-
+  Manage a Lettermint Team API token.
+---
+
+# lettermint_team_api_token (Resource)
+
+Manage a Lettermint Team API token.
+
+## Example Usage
+
+{{ tffile "examples/resources/lettermint_team_api_token/resource.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Token Value
+
+The API returns `token` only when it creates the token. Terraform stores the value in state as a sensitive value. Store the state securely. An import cannot recover the value, so `token` is null after an import.
+
+## Abilities and Limits
+
+The token that the provider uses (`team_token`) limits the new token:
+
+- The new token can only have abilities that the provider's token also has. Otherwise the API rejects the request.
+- The new token copies the IP allowlist of the provider's token. The API returns it in `allowed_ips`.
+- The new token cannot outlive the provider's token. When `expires_at` is not set, the API uses the expiry of the provider's token. A later `expires_at` is rejected.
+
+A change to `name` or `abilities` updates the token in place. The token value stays the same. To add abilities, the token must be limited to the IP allowlist of the provider's token and must not expire after it.
+
+A change to `expires_at` creates a new token, because the API cannot change the expiry. Set `create_before_destroy` in the `lifecycle` block to create the new token before Terraform deletes the old one. The provider compares `expires_at` as an instant, so `2027-01-01T00:00:00Z` and `2027-01-01T01:00:00+01:00` are the same expiry and do not create a new token. After an import, the state holds the form that the API returns. If the configuration uses another form of the same instant, the next plan shows an in-place update of `expires_at`. This update changes only the state. The provider sends no request for it.
+
+## Expiry
+
+The provider does not replace a token when it expires. While the API lists an expired token, the token stays in state and causes no difference in the plan. To create a new token, run `terraform apply -replace=lettermint_team_api_token.ci`, or change `expires_at`. If the API no longer lists the token, Terraform plans to create it again.
+
+To rotate a token on a schedule, set `expires_at` from a `time_rotating` resource. When the rotation time changes, Terraform creates a new token:
+
+```terraform
+resource "time_rotating" "ci" {
+  rotation_days = 90
+}
+
+resource "lettermint_team_api_token" "ci" {
+  name       = "CI"
+  abilities  = ["read:projects"]
+  expires_at = timeadd(time_rotating.ci.rotation_rfc3339, "24h")
+}
+```
+
+## Import
+
+{{ codefile "shell" "examples/resources/lettermint_team_api_token/import.sh" }}

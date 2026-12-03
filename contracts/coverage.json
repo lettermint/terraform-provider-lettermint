@@ -74,7 +74,7 @@
       "method": "POST",
       "path": "/projects/{projectId}/api-tokens",
       "operation_id": "createProjectApiToken",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#createRoute",
@@ -102,7 +102,7 @@
       "method": "POST",
       "path": "/team/api-tokens",
       "operation_id": "createTeamApiToken",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#createTeamInvite",
@@ -144,7 +144,7 @@
       "method": "DELETE",
       "path": "/projects/{projectId}/api-tokens/{tokenId}",
       "operation_id": "deleteProjectApiToken",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteProjectTrackingDomain",
@@ -186,7 +186,7 @@
       "method": "DELETE",
       "path": "/team/api-tokens/{tokenId}",
       "operation_id": "deleteTeamApiToken",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteTeamInvite",
@@ -375,7 +375,7 @@
       "method": "GET",
       "path": "/projects/{projectId}/api-tokens",
       "operation_id": "listProjectApiTokens",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#listProjects",
@@ -410,7 +410,7 @@
       "method": "GET",
       "path": "/team/api-tokens",
       "operation_id": "listTeamApiTokens",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#listTeamInvites",
@@ -585,7 +585,7 @@
       "method": "PUT",
       "path": "/team/api-tokens/{tokenId}",
       "operation_id": "updateTeamApiToken",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#updateTeamInvite",
@@ -2620,42 +2620,42 @@
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/allowed_ips",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/allowed_ips",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/created_at",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/created_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/created_via",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/created_via",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/id",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/last_used_at",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/last_used_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/name",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/project_id",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/project_id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiToken/properties/short_token",
       "source_pointer": "/components/schemas/ProjectApiToken/properties/short_token",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenCreatedResponse/properties/data",
@@ -2675,47 +2675,47 @@
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/allowed_ips",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/allowed_ips",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/created_at",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/created_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/created_via",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/created_via",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/id",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/last_used_at",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/last_used_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/name",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/project_id",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/project_id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/short_token",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/short_token",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectApiTokenSecret/properties/token",
       "source_pointer": "/components/schemas/ProjectApiTokenSecret/properties/token",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectCreatedData/properties/api_token",
@@ -3545,12 +3545,12 @@
     {
       "key": "team#/components/schemas/StoreProjectApiTokenData/properties/name",
       "source_pointer": "/components/schemas/StoreProjectApiTokenData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreProjectApiTokenData/properties/short_token",
       "source_pointer": "/components/schemas/StoreProjectApiTokenData/properties/short_token",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreProjectData/properties/delivery_mode",
@@ -3680,17 +3680,17 @@
     {
       "key": "team#/components/schemas/StoreTeamApiTokenData/properties/abilities",
       "source_pointer": "/components/schemas/StoreTeamApiTokenData/properties/abilities",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreTeamApiTokenData/properties/expires_at",
       "source_pointer": "/components/schemas/StoreTeamApiTokenData/properties/expires_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreTeamApiTokenData/properties/name",
       "source_pointer": "/components/schemas/StoreTeamApiTokenData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreWebhookData/properties/basic_auth",
@@ -3895,42 +3895,42 @@
     {
       "key": "team#/components/schemas/TeamApiToken/properties/abilities",
       "source_pointer": "/components/schemas/TeamApiToken/properties/abilities",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/allowed_ips",
       "source_pointer": "/components/schemas/TeamApiToken/properties/allowed_ips",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/created_at",
       "source_pointer": "/components/schemas/TeamApiToken/properties/created_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/created_via",
       "source_pointer": "/components/schemas/TeamApiToken/properties/created_via",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/expires_at",
       "source_pointer": "/components/schemas/TeamApiToken/properties/expires_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/id",
       "source_pointer": "/components/schemas/TeamApiToken/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/last_used_at",
       "source_pointer": "/components/schemas/TeamApiToken/properties/last_used_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiToken/properties/name",
       "source_pointer": "/components/schemas/TeamApiToken/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenCreatedResponse/properties/data",
@@ -3945,47 +3945,47 @@
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/abilities",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/abilities",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/allowed_ips",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/allowed_ips",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/created_at",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/created_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/created_via",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/created_via",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/expires_at",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/expires_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/id",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/last_used_at",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/last_used_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/name",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamApiTokenSecret/properties/token",
       "source_pointer": "/components/schemas/TeamApiTokenSecret/properties/token",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamData/properties/addons",
@@ -4390,12 +4390,12 @@
     {
       "key": "team#/components/schemas/UpdateTeamApiTokenData/properties/abilities",
       "source_pointer": "/components/schemas/UpdateTeamApiTokenData/properties/abilities",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamApiTokenData/properties/name",
       "source_pointer": "/components/schemas/UpdateTeamApiTokenData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamData/properties/name",
@@ -5445,7 +5445,7 @@
     {
       "key": "team#operation/createProjectApiToken/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens/post/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/createRoute/parameter/path/projectId",
@@ -5470,12 +5470,12 @@
     {
       "key": "team#operation/deleteProjectApiToken/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens~1{tokenId}/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteProjectApiToken/parameter/path/tokenId",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens~1{tokenId}/delete/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteProjectTrackingDomain/parameter/path/projectId",
@@ -5510,7 +5510,7 @@
     {
       "key": "team#operation/deleteTeamApiToken/parameter/path/tokenId",
       "source_pointer": "/paths/~1team~1api-tokens~1{tokenId}/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteTeamInvite/parameter/path/inviteId",
@@ -5820,22 +5820,22 @@
     {
       "key": "team#operation/listProjectApiTokens/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listProjectApiTokens/parameter/query/page[cursor]",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens/get/parameters/2",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listProjectApiTokens/parameter/query/page[size]",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens/get/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listProjectApiTokens/parameter/query/sort",
       "source_pointer": "/paths/~1projects~1{projectId}~1api-tokens/get/parameters/3",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listProjects/parameter/query/filter[search]",
@@ -5950,17 +5950,17 @@
     {
       "key": "team#operation/listTeamApiTokens/parameter/query/page[cursor]",
       "source_pointer": "/paths/~1team~1api-tokens/get/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamApiTokens/parameter/query/page[size]",
       "source_pointer": "/paths/~1team~1api-tokens/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamApiTokens/parameter/query/sort",
       "source_pointer": "/paths/~1team~1api-tokens/get/parameters/2",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamInvites/parameter/query/page[cursor]",
@@ -6170,7 +6170,7 @@
     {
       "key": "team#operation/updateTeamApiToken/parameter/path/tokenId",
       "source_pointer": "/paths/~1team~1api-tokens~1{tokenId}/put/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateTeamInvite/parameter/path/inviteId",
