@@ -151,7 +151,7 @@
       "method": "DELETE",
       "path": "/projects/{projectId}/tracking-domain",
       "operation_id": "deleteProjectTrackingDomain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteReportForwarding",
@@ -270,7 +270,7 @@
       "method": "GET",
       "path": "/projects/{projectId}/tracking-domain",
       "operation_id": "getProjectTrackingDomain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#getReportForwarding",
@@ -550,7 +550,7 @@
       "method": "PUT",
       "path": "/projects/{projectId}/tracking-domain",
       "operation_id": "updateProjectTrackingDomain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#updateReportForwarding",
@@ -634,7 +634,7 @@
       "method": "POST",
       "path": "/projects/{projectId}/tracking-domain/verify",
       "operation_id": "verifyProjectTrackingDomain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#verifyReportForwarding",
@@ -2810,7 +2810,7 @@
     {
       "key": "team#/components/schemas/ProjectData/properties/tracking_domain",
       "source_pointer": "/components/schemas/ProjectData/properties/tracking_domain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectData/properties/updated_at",
@@ -2875,37 +2875,37 @@
     {
       "key": "team#/components/schemas/ProjectTrackingDomain/properties/active",
       "source_pointer": "/components/schemas/ProjectTrackingDomain/properties/active",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomain/properties/cname_target",
       "source_pointer": "/components/schemas/ProjectTrackingDomain/properties/cname_target",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomain/properties/domain",
       "source_pointer": "/components/schemas/ProjectTrackingDomain/properties/domain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomain/properties/last_verification_at",
       "source_pointer": "/components/schemas/ProjectTrackingDomain/properties/last_verification_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomain/properties/verified",
       "source_pointer": "/components/schemas/ProjectTrackingDomain/properties/verified",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomain/properties/verified_at",
       "source_pointer": "/components/schemas/ProjectTrackingDomain/properties/verified_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainMutationResponse/properties/data",
       "source_pointer": "/components/schemas/ProjectTrackingDomainMutationResponse/properties/data",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainMutationResponse/properties/message",
@@ -2915,22 +2915,22 @@
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerification/properties/domain",
       "source_pointer": "/components/schemas/ProjectTrackingDomainVerification/properties/domain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerification/properties/expected_cname",
       "source_pointer": "/components/schemas/ProjectTrackingDomainVerification/properties/expected_cname",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerification/properties/found_cname",
       "source_pointer": "/components/schemas/ProjectTrackingDomainVerification/properties/found_cname",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerification/properties/temporary_error",
       "source_pointer": "/components/schemas/ProjectTrackingDomainVerification/properties/temporary_error",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerification/properties/verified",
@@ -2945,12 +2945,12 @@
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerificationResponse/properties/data",
       "source_pointer": "/components/schemas/ProjectTrackingDomainVerificationResponse/properties/data",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectTrackingDomainVerificationResponse/properties/message",
       "source_pointer": "/components/schemas/ProjectTrackingDomainVerificationResponse/properties/message",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ReportForwardingRequest/properties/destination",
@@ -4280,7 +4280,7 @@
     {
       "key": "team#/components/schemas/UpdateProjectTrackingDomainData/properties/domain",
       "source_pointer": "/components/schemas/UpdateProjectTrackingDomainData/properties/domain",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateRouteData/properties/attachment_delivery",
@@ -5480,7 +5480,7 @@
     {
       "key": "team#operation/deleteProjectTrackingDomain/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1tracking-domain/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteReportForwarding/parameter/path/projectId",
@@ -5585,7 +5585,7 @@
     {
       "key": "team#operation/getProjectTrackingDomain/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1tracking-domain/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/getReportForwarding/parameter/path/projectId",
@@ -6145,7 +6145,7 @@
     {
       "key": "team#operation/updateProjectTrackingDomain/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1tracking-domain/put/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateReportForwarding/parameter/path/projectId",
@@ -6210,7 +6210,7 @@
     {
       "key": "team#operation/verifyProjectTrackingDomain/parameter/path/projectId",
       "source_pointer": "/paths/~1projects~1{projectId}~1tracking-domain~1verify/post/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/verifyReportForwarding/parameter/path/projectId",

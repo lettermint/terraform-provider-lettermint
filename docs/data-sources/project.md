@@ -32,4 +32,17 @@ data "lettermint_project" "application" {
 - `token_generated_at` (String)
 - `token_last_used_at` (String)
 - `token_last_used_ip` (String)
+- `tracking_domain` (Attributes) The custom tracking domain of the project. `domain` is null when the project uses the Lettermint tracking domain. (see [below for nested schema](#nestedatt--tracking_domain))
 - `updated_at` (String)
+
+<a id="nestedatt--tracking_domain"></a>
+### Nested Schema for `tracking_domain`
+
+Read-Only:
+
+- `active` (Boolean) Whether tracking links use the domain.
+- `cname_target` (String) The host name that the domain must have a CNAME record for.
+- `domain` (String) Custom tracking domain.
+- `last_verification_at` (String) When Lettermint last checked the CNAME record.
+- `verified` (Boolean) Whether the CNAME record of the domain points to `cname_target`.
+- `verified_at` (String) Verification time.

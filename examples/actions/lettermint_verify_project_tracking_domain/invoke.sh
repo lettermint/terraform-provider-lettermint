@@ -1,0 +1,1 @@
+terraform apply -invoke=action.lettermint_verify_project_tracking_domain.example
