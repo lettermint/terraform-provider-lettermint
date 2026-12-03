@@ -1,0 +1,53 @@
+---
+page_title: "lettermint_team_invite Resource - lettermint"
+subcategory: ""
+description: |-
+  Invite a person to the Lettermint team with a role and project access.
+---
+
+# lettermint_team_invite (Resource)
+
+Invite a person to the Lettermint team with a role and project access. Creating the resource sends the invitation email.
+
+## Example Usage
+
+{{ tffile "examples/resources/lettermint_team_invite/resource.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Invite Lifecycle
+
+The API returns pending invites only. When the person accepts the invite, or someone revokes it outside Terraform, the API no longer returns it. The API does not tell these two cases apart.
+
+The provider never sends an invitation again on its own:
+
+- When a refresh does not find the invite, the provider keeps the resource in state, sets `pending` to `false`, and shows a warning. A later plan does not create the invite again.
+- The provider does not read an invite again after `pending` is `false`.
+- A change to `email`, `role_id`, `project_scope`, or `project_ids` of an invite that is no longer pending fails at plan time, because the API cannot change it.
+- Destroy revokes a pending invite. It sends no request for an invite that is no longer pending, so it does not remove a person who accepted it.
+
+To send a new invitation on purpose, for example after someone revoked it, replace the resource without other changes to it:
+
+```shell
+terraform apply -replace=lettermint_team_invite.jane
+```
+
+When the person has joined, you can remove the resource block. Destroy then sends no request.
+
+## Changes
+
+An update replaces the email address, role, and project access of a pending invite. The API sends a new invitation email only when the email address changes. The provider compares email addresses without case, so a different case in the API response does not show a change.
+
+## Project Access
+
+Set `project_scope` to `all` to give access to every project in the team, and leave out `project_ids`. Set `project_scope` to `selected` and set `project_ids` to give access to some projects only.
+
+## Restrictions
+
+The API rejects the Owner role in an invite. The team needs a free seat on its Lettermint plan to create an invite. Pending invites do not use a seat.
+
+## Import
+
+{{ codefile "shell" "examples/resources/lettermint_team_invite/import.sh" }}
+
+An import of an invite that is no longer pending fails, because the API no longer returns it.

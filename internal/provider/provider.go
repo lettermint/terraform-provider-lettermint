@@ -151,6 +151,7 @@ func (p *lettermintProvider) Resources(_ context.Context) []func() resource.Reso
 		NewRouteInboundRuleResource,
 		NewProjectTrackingDomainResource,
 		NewTeamRoleResource,
+		NewTeamInviteResource,
 	}
 }
 
@@ -167,6 +168,7 @@ func (p *lettermintProvider) DataSources(_ context.Context) []func() datasource.
 		NewWebhooksDataSource,
 		NewRouteInboundRulesDataSource,
 		NewTeamRolesDataSource,
+		NewTeamInvitesDataSource,
 	}
 }
 

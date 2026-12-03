@@ -71,6 +71,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_route_inbound_rule`](docs/resources/route_inbound_rule.md) manages an inbound rule of an inbound route.
 - [`lettermint_project_tracking_domain`](docs/resources/project_tracking_domain.md) manages the custom tracking domain of a project. See the [tracking domain guide](docs/guides/tracking-domain.md).
 - [`lettermint_team_role`](docs/resources/team_role.md) manages a custom team role.
+- [`lettermint_team_invite`](docs/resources/team_invite.md) invites a person to the team and never sends the invitation again on its own.
 
 ## Data Sources
 
@@ -81,6 +82,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_webhook`](docs/data-sources/webhook.md) and [`lettermint_webhooks`](docs/data-sources/webhooks.md) read route-scoped webhooks.
 - [`lettermint_route_inbound_rules`](docs/data-sources/route_inbound_rules.md) reads the inbound rules of an inbound route.
 - [`lettermint_team_roles`](docs/data-sources/team_roles.md) reads the built-in and custom team roles.
+- [`lettermint_team_invites`](docs/data-sources/team_invites.md) reads the pending team invites.
 
 ## Actions
 
