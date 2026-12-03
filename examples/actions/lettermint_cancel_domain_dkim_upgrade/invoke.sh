@@ -1,0 +1,1 @@
+terraform apply -invoke=action.lettermint_cancel_domain_dkim_upgrade.example

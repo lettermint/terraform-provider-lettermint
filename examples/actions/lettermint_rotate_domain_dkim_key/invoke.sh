@@ -1,0 +1,1 @@
+terraform apply -invoke=action.lettermint_rotate_domain_dkim_key.example

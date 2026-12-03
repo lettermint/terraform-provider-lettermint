@@ -19,6 +19,12 @@ By default, every project in the team can send from a domain. Set `project_ids` 
 
 When you remove `project_ids` from the configuration, the provider stops managing the projects and does not change them in Lettermint.
 
+## DKIM Upgrade and Key Rotation
+
+`dkim_transition` shows the DKIM upgrade or key rotation that is in progress. A refresh also shows one that started outside Terraform, without a planned change. Start, activate, or cancel an upgrade, or rotate the key, with the `lettermint_start_domain_dkim_upgrade`, `lettermint_activate_domain_dkim_upgrade`, `lettermint_cancel_domain_dkim_upgrade`, and `lettermint_rotate_domain_dkim_key` actions.
+
+A domain read does not request DNS records, so `dns_records` does not get the DKIM CNAME records of an upgrade. See the [domain DNS guide](../guides/domain-dns.md#dkim-upgrade-and-key-rotation).
+
 {{ .SchemaMarkdown | trimspace }}
 
 ## Import

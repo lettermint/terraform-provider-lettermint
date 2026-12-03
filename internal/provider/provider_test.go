@@ -37,8 +37,8 @@ func TestProviderSurfaceIsCurrentSDKSubset(t *testing.T) {
 	if got := len(instance.DataSources(context.Background())); got != 10 {
 		t.Fatalf("data source count = %d, want 10", got)
 	}
-	if got := len(instance.Actions(context.Background())); got != 4 {
-		t.Fatalf("action count = %d, want 4", got)
+	if got := len(instance.Actions(context.Background())); got != 8 {
+		t.Fatalf("action count = %d, want 8", got)
 	}
 
 	var projectSchema resource.SchemaResponse
