@@ -24,6 +24,7 @@ const (
 	testAccMemberRoleID = "00000000-0000-4000-8000-000000000111"
 	testAccCustomRoleID = "00000000-0000-4000-8000-000000000112"
 	testAccInviteID     = "00000000-0000-4000-8000-000000000210"
+	testAccUserID       = "00000000-0000-4000-8000-000000000310"
 )
 
 // teamAccessAcceptanceAPI is a fake Team API for roles, invites, and members.
@@ -33,11 +34,17 @@ type teamAccessAcceptanceAPI struct {
 	role        map[string]any
 	invite      map[string]any
 	invitePosts int
+	member      map[string]any
+	memberPuts  int
 	deletes     []string
 }
 
 func newTeamAccessAcceptanceAPI(t *testing.T) *teamAccessAcceptanceAPI {
-	return &teamAccessAcceptanceAPI{t: t}
+	return &teamAccessAcceptanceAPI{t: t, member: map[string]any{
+		"id": testAccUserID, "name": "Jane", "email": "jane@example.com",
+		"role":           map[string]any{"id": testAccMemberRoleID, "name": "Member"},
+		"project_access": map[string]any{"scope": "all", "projects": []any{}}, "joined_at": "2026-09-29T00:00:00Z",
+	}}
 }
 
 func (a *teamAccessAcceptanceAPI) builtInRoles() []any {
@@ -55,7 +62,8 @@ func (a *teamAccessAcceptanceAPI) RoundTrip(request *http.Request) (*http.Respon
 		return apiResponse(request, http.StatusUnauthorized, map[string]any{"message": "Unauthorized."})
 	}
 	path := request.URL.EscapedPath()
-	if request.URL.RawQuery != "" && !(request.Method == http.MethodDelete && path == "/v1/team/roles/"+testAccCustomRoleID) {
+	if request.URL.RawQuery != "" && !(request.Method == http.MethodDelete && path == "/v1/team/roles/"+testAccCustomRoleID) &&
+		!(request.Method == http.MethodGet && path == "/v1/team/members" && request.URL.RawQuery == "filter%5Bproject_id%5D="+testProjectID) {
 		a.t.Errorf("unexpected query for %s %s: %s", request.Method, path, request.URL.RawQuery)
 	}
 	switch {
@@ -116,6 +124,32 @@ func (a *teamAccessAcceptanceAPI) RoundTrip(request *http.Request) (*http.Respon
 		a.deletes = append(a.deletes, "invite")
 		a.invite = nil
 		return apiResponse(request, http.StatusOK, map[string]any{"message": "Team invite revoked successfully."})
+
+	case request.Method == http.MethodGet && path == "/v1/team/members":
+		members := []any{}
+		if a.member != nil {
+			members = append(members, a.member)
+		}
+		return apiResponse(request, http.StatusOK, map[string]any{"data": members, "path": nil, "per_page": 30, "next_cursor": nil, "next_page_url": nil, "prev_cursor": nil, "prev_page_url": nil})
+	case request.Method == http.MethodGet && path == "/v1/team/members/"+testAccUserID:
+		if a.member == nil {
+			return apiResponse(request, http.StatusNotFound, map[string]any{"message": "Not found."})
+		}
+		return apiResponse(request, http.StatusOK, a.member)
+	case request.Method == http.MethodPut && path == "/v1/team/members/"+testAccUserID+"/assignment":
+		if a.member == nil {
+			return apiResponse(request, http.StatusNotFound, map[string]any{"message": "Not found."})
+		}
+		body := requestJSON(request)
+		a.expectBody(body, map[string]any{"role_id": testAccMemberRoleID, "project_access": map[string]any{"scope": "selected", "project_ids": []any{testProjectID}}})
+		a.memberPuts++
+		a.member["role"] = map[string]any{"id": testAccMemberRoleID, "name": "Member"}
+		a.member["project_access"] = map[string]any{"scope": "selected", "projects": []any{map[string]any{"id": testProjectID, "name": "Application"}}}
+		return apiResponse(request, http.StatusOK, a.member)
+	case request.Method == http.MethodDelete && path == "/v1/team/members/"+testAccUserID:
+		a.deletes = append(a.deletes, "member")
+		a.member = nil
+		return apiResponse(request, http.StatusOK, map[string]any{"message": "Member removed."})
 	default:
 		return apiResponse(request, http.StatusNotFound, map[string]any{"message": fmt.Sprintf("No acceptance fixture for %s %s", request.Method, path)})
 	}
@@ -146,6 +180,12 @@ func (a *teamAccessAcceptanceAPI) acceptInvite() {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	a.invite = nil
+}
+
+func (a *teamAccessAcceptanceAPI) assignmentUpdates() int {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.memberPuts
 }
 
 func (a *teamAccessAcceptanceAPI) invitationsSent() int {
@@ -333,6 +373,80 @@ data "lettermint_team_invites" "pending" {
 			{
 				Config:      inviteConfig("local.owner_role_id"),
 				ExpectError: regexp.MustCompile(`no longer pending`),
+			},
+		},
+	})
+}
+
+func TestAccTeamMemberAssignment(t *testing.T) {
+	if os.Getenv("TF_ACC") != "1" {
+		t.Skip("set TF_ACC=1 to run acceptance tests")
+	}
+
+	api := newTeamAccessAcceptanceAPI(t)
+	memberConfig := func(removeOnDestroy bool) string {
+		remove := ""
+		if removeOnDestroy {
+			remove = "\n  remove_on_destroy = true"
+		}
+		return teamAccessAcceptanceProvider() + `
+data "lettermint_team_members" "all" {}
+
+resource "lettermint_team_member" "jane" {
+  user_id       = one([for member in data.lettermint_team_members.all.members : member.id if member.email == "jane@example.com"])
+  role_id       = local.member_role_id
+  project_scope = "selected"
+  project_ids   = ["` + testProjectID + `"]` + remove + `
+}
+
+data "lettermint_team_members" "project" {
+  project_id = "` + testProjectID + `"
+  depends_on = [lettermint_team_member.jane]
+}
+`
+	}
+	oneAssignment := func(*terraform.State) error {
+		if updates := api.assignmentUpdates(); updates != 1 {
+			return fmt.Errorf("assignment updates = %d, want 1", updates)
+		}
+		return nil
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: teamAccessProviderFactories(api),
+		TerraformVersionChecks: []tfversion.TerraformVersionCheck{
+			tfversion.SkipBelow(tfversion.Version1_14_0),
+		},
+		CheckDestroy: func(state *terraform.State) error {
+			if got, want := api.deleteRequests(), []string{"member"}; !reflect.DeepEqual(got, want) {
+				return fmt.Errorf("delete requests = %v, want %v", got, want)
+			}
+			return oneAssignment(state)
+		},
+		Steps: []resource.TestStep{
+			{
+				Config: memberConfig(false),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("lettermint_team_member.jane", "id", testAccUserID),
+					resource.TestCheckResourceAttr("lettermint_team_member.jane", "role_name", "Member"),
+					resource.TestCheckResourceAttr("lettermint_team_member.jane", "email", "jane@example.com"),
+					resource.TestCheckResourceAttr("lettermint_team_member.jane", "remove_on_destroy", "false"),
+					resource.TestCheckResourceAttr("data.lettermint_team_members.project", "members.0.projects.0.name", "Application"),
+					oneAssignment,
+				),
+			},
+			{
+				ResourceName:                         "lettermint_team_member.jane",
+				ImportState:                          true,
+				ImportStateId:                        testAccUserID,
+				ImportStateVerify:                    true,
+				ImportStateVerifyIdentifierAttribute: "user_id",
+			},
+			{
+				Config: memberConfig(true),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("lettermint_team_member.jane", "remove_on_destroy", "true"),
+					oneAssignment,
+				),
 			},
 		},
 	})

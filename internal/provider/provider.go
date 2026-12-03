@@ -152,6 +152,7 @@ func (p *lettermintProvider) Resources(_ context.Context) []func() resource.Reso
 		NewProjectTrackingDomainResource,
 		NewTeamRoleResource,
 		NewTeamInviteResource,
+		NewTeamMemberResource,
 	}
 }
 
@@ -169,6 +170,7 @@ func (p *lettermintProvider) DataSources(_ context.Context) []func() datasource.
 		NewRouteInboundRulesDataSource,
 		NewTeamRolesDataSource,
 		NewTeamInvitesDataSource,
+		NewTeamMembersDataSource,
 	}
 }
 

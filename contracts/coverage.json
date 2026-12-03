@@ -200,7 +200,7 @@
       "method": "DELETE",
       "path": "/team/members/{userId}",
       "operation_id": "deleteTeamMember",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#deleteTeamRole",
@@ -312,7 +312,7 @@
       "method": "GET",
       "path": "/team/members/{userId}",
       "operation_id": "getTeamMember",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#getTeamRole",
@@ -424,7 +424,7 @@
       "method": "GET",
       "path": "/team/members",
       "operation_id": "listTeamMembers",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#listTeamRoles",
@@ -599,7 +599,7 @@
       "method": "PUT",
       "path": "/team/members/{userId}/assignment",
       "operation_id": "updateTeamMemberAssignment",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#updateTeamRole",
@@ -4090,42 +4090,42 @@
     {
       "key": "team#/components/schemas/TeamMemberData/properties/email",
       "source_pointer": "/components/schemas/TeamMemberData/properties/email",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/id",
       "source_pointer": "/components/schemas/TeamMemberData/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/joined_at",
       "source_pointer": "/components/schemas/TeamMemberData/properties/joined_at",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/name",
       "source_pointer": "/components/schemas/TeamMemberData/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/project_access",
       "source_pointer": "/components/schemas/TeamMemberData/properties/project_access",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/role",
       "source_pointer": "/components/schemas/TeamMemberData/properties/role",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/role/properties/id",
       "source_pointer": "/components/schemas/TeamMemberData/properties/role/properties/id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberData/properties/role/properties/name",
       "source_pointer": "/components/schemas/TeamMemberData/properties/role/properties/name",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/TeamMemberProjectAccessData/properties/projects",
@@ -4430,22 +4430,22 @@
     {
       "key": "team#/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access",
       "source_pointer": "/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access/properties/project_ids",
       "source_pointer": "/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access/properties/project_ids",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access/properties/scope",
       "source_pointer": "/components/schemas/UpdateTeamMemberAssignmentData/properties/project_access/properties/scope",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamMemberAssignmentData/properties/role_id",
       "source_pointer": "/components/schemas/UpdateTeamMemberAssignmentData/properties/role_id",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateTeamRoleData/properties/description",
@@ -5520,7 +5520,7 @@
     {
       "key": "team#operation/deleteTeamMember/parameter/path/userId",
       "source_pointer": "/paths/~1team~1members~1{userId}/delete/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/deleteTeamRole/parameter/path/roleId",
@@ -5640,7 +5640,7 @@
     {
       "key": "team#operation/getTeamMember/parameter/path/userId",
       "source_pointer": "/paths/~1team~1members~1{userId}/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/getTeamRole/parameter/path/roleId",
@@ -5975,17 +5975,17 @@
     {
       "key": "team#operation/listTeamMembers/parameter/query/filter[project_id]",
       "source_pointer": "/paths/~1team~1members/get/parameters/2",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamMembers/parameter/query/page[cursor]",
       "source_pointer": "/paths/~1team~1members/get/parameters/1",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listTeamMembers/parameter/query/page[size]",
       "source_pointer": "/paths/~1team~1members/get/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/listWebhookDeliveries/parameter/path/webhookId",
@@ -6180,7 +6180,7 @@
     {
       "key": "team#operation/updateTeamMemberAssignment/parameter/path/userId",
       "source_pointer": "/paths/~1team~1members~1{userId}~1assignment/put/parameters/0",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#operation/updateTeamRole/parameter/path/roleId",
