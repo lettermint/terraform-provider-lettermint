@@ -1,7 +1,7 @@
 ---
 page_title: "Provider: Lettermint"
 description: |-
-  Manage Lettermint projects, domains, routes, and route webhooks.
+  Manage Lettermint projects, domains, routes, route webhooks, and team access.
 ---
 
 # Lettermint Provider

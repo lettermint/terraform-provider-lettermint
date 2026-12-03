@@ -1,0 +1,36 @@
+---
+page_title: "lettermint_team_role Resource - lettermint"
+subcategory: ""
+description: |-
+  Manage a custom Lettermint team role. Built-in roles cannot be managed.
+---
+
+# lettermint_team_role (Resource)
+
+Manage a custom Lettermint team role. Built-in roles cannot be managed.
+
+## Example Usage
+
+{{ tffile "examples/resources/lettermint_team_role/resource.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Built-in and Custom Roles
+
+The built-in roles are Owner, Admin, and Member. Their `system_key` is `owner`, `admin`, or `member`. This resource manages custom roles only. It cannot change or delete a built-in role, and an import of a built-in role fails. Use the [`lettermint_team_roles`](../data-sources/team_roles.md) data source to read the built-in roles and their IDs.
+
+Custom roles need a Lettermint plan that includes them. Otherwise, the API rejects the role with the `custom_role_requires_pro` conflict code. `assignable` shows whether the Lettermint plan of the team allows a new assignment of the role.
+
+## Permissions
+
+`permissions` is the complete permission set of the role. An update replaces the name, description, and permission set. The change applies at once to every member, invite, and SCIM group that holds the role.
+
+The API rejects a permission set that does not include the permissions that a chosen permission depends on. It also rejects a permission that the caller does not hold, because a role cannot grant more access than the caller has. The API answers with `403` when the team token cannot manage roles.
+
+## Destroy
+
+The API deletes a role that is not assigned. While members, invites, or SCIM groups still hold the role, the API requires a replacement role that receives those assignments. Set `replacement_role_id` to a non-Owner role in the same team before you destroy the role. The provider sends this value only with the delete request.
+
+## Import
+
+{{ codefile "shell" "examples/resources/lettermint_team_role/import.sh" }}

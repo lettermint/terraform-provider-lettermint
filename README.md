@@ -70,6 +70,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_webhook`](docs/resources/webhook.md) manages a route-scoped webhook.
 - [`lettermint_route_inbound_rule`](docs/resources/route_inbound_rule.md) manages an inbound rule of an inbound route.
 - [`lettermint_project_tracking_domain`](docs/resources/project_tracking_domain.md) manages the custom tracking domain of a project. See the [tracking domain guide](docs/guides/tracking-domain.md).
+- [`lettermint_team_role`](docs/resources/team_role.md) manages a custom team role.
 
 ## Data Sources
 
@@ -79,6 +80,7 @@ The project `api_token` and webhook `secret` are sensitive values that the API r
 - [`lettermint_route`](docs/data-sources/route.md) and [`lettermint_routes`](docs/data-sources/routes.md) read routes.
 - [`lettermint_webhook`](docs/data-sources/webhook.md) and [`lettermint_webhooks`](docs/data-sources/webhooks.md) read route-scoped webhooks.
 - [`lettermint_route_inbound_rules`](docs/data-sources/route_inbound_rules.md) reads the inbound rules of an inbound route.
+- [`lettermint_team_roles`](docs/data-sources/team_roles.md) reads the built-in and custom team roles.
 
 ## Actions
 
@@ -109,7 +111,7 @@ The computed `dkim_transition` attribute shows a DKIM upgrade or key rotation in
 
 This provider uses the Lettermint Go SDK v3 (`github.com/lettermint/lettermint-go/v3`). It creates one SDK client with the team token and does not use a second HTTP client. The client's HTTP transport retries requests that the API rejects with HTTP 429.
 
-This provider supports webhook Basic Auth through write-only credentials. It does not include delivery modes, expanded webhook scopes, relationship reads, sending, messages, statistics, suppressions, webhook deliveries, token or secret rotation, or webhook tests. These are provider exclusions, not limits of the current Go SDK. See [`contracts/coverage.json`](contracts/coverage.json) for the complete operation and field classification.
+This provider supports webhook Basic Auth through write-only credentials. It does not include delivery modes, expanded webhook scopes, relationship reads, sending, messages, statistics, suppressions, webhook deliveries, token or secret rotation, webhook tests, or team role duplication. These are provider exclusions, not limits of the current Go SDK. See [`contracts/coverage.json`](contracts/coverage.json) for the complete operation and field classification.
 
 The `lettermint_webhooks` data source follows the documented `cursor` parameter of the webhook list API and returns the webhooks of every page.
 
