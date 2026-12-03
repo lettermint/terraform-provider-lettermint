@@ -16,7 +16,7 @@ func TestAnalyticsAndForwardingHaveExplicitCoverage(t *testing.T) {
 	if err := json.Unmarshal(data, &coverage); err != nil {
 		t.Fatal(err)
 	}
-	if len(coverage.Operations) != 87 {
+	if len(coverage.Operations) != 91 {
 		t.Fatalf("got %d operations", len(coverage.Operations))
 	}
 	statuses := map[string]string{}
