@@ -90,7 +90,7 @@ func (r *domainResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 			"status_changed_at": schema.StringAttribute{Computed: true, Description: "Last domain status change time."},
 			"dns_records": schema.ListNestedAttribute{
 				Computed:      true,
-				Description:   "DNS records returned when the domain is created. A later read preserves these records when the API omits the optional relationship. A read does not add the DKIM CNAME records of a later DKIM upgrade.",
+				Description:   "DNS records returned by Lettermint on creation, import and refresh. If a response omits the records, the provider keeps the previous list. An empty list clears it.",
 				PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()},
 				NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
 					"id":                        schema.StringAttribute{Computed: true, Description: "DNS record ID."},
@@ -175,9 +175,10 @@ func (r *domainResource) Read(ctx context.Context, req resource.ReadRequest, res
 	}
 
 	// Ask for projects only when the configuration manages them, because the include needs project read access.
-	var query *lettermint.GetDomainQuery
-	if !state.ProjectIDs.IsNull() {
-		query = &lettermint.GetDomainQuery{Include: []lettermint.GetDomainQueryIncludeItem{lettermint.GetDomainQueryIncludeItemProjects}}
+	query := &lettermint.GetDomainQuery{Include: []lettermint.GetDomainQueryIncludeItem{lettermint.GetDomainQueryIncludeItemDNSRecords}}
+	manageProjects := !state.ProjectIDs.IsNull()
+	if manageProjects {
+		query.Include = append(query.Include, lettermint.GetDomainQueryIncludeItemProjects)
 	}
 
 	result, err := r.client.Domains.Retrieve(ctx, state.ID.ValueString(), query)
@@ -191,7 +192,7 @@ func (r *domainResource) Read(ctx context.Context, req resource.ReadRequest, res
 	}
 
 	state = domainModelFromAPI(*result, state)
-	if query != nil {
+	if manageProjects {
 		state.ProjectIDs = domainProjectIDsValue(result.Projects)
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)

@@ -46,6 +46,9 @@ func (a *dkimAcceptanceAPI) RoundTrip(request *http.Request) (*http.Response, er
 	if request.Header.Get("Authorization") != "Bearer test-token" {
 		return apiResponse(request, http.StatusUnauthorized, map[string]any{"message": "Unauthorized."})
 	}
+	if request.Method == http.MethodGet && request.URL.EscapedPath() == "/v1/domains/"+testDomainID && request.URL.RawQuery == "include=dnsRecords" && a.domain != nil {
+		return apiResponse(request, http.StatusOK, a.withRecords())
+	}
 	if request.URL.RawQuery != "" {
 		a.t.Errorf("unexpected query for %s %s: %s", request.Method, request.URL.EscapedPath(), request.URL.RawQuery)
 	}
@@ -153,6 +156,7 @@ func (a *dkimAcceptanceAPI) completeUpgrade() {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	a.domain["dkim_mode"] = "managed_cname"
+	a.records = a.records[1:]
 	a.domain["dkim_transition"] = nil
 }
 
@@ -199,14 +203,25 @@ func TestAccDomainDKIMUpgradeAndRotation(t *testing.T) {
 
 	api := newDKIMAcceptanceAPI(t)
 	transitionChecks := func(transitionType, state string) resource.TestCheckFunc {
+		recordChecks := resource.ComposeAggregateTestCheckFunc(
+			resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.#", "3"),
+			resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.0.id", testRecordID),
+			resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.1.id", "record-cname-1"),
+			resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.2.id", "record-cname-2"),
+		)
+		if transitionType == "rotation" {
+			recordChecks = resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.#", "2"),
+				resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.0.id", "record-cname-1"),
+				resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.1.id", "record-cname-2"),
+			)
+		}
 		return resource.ComposeAggregateTestCheckFunc(
 			resource.TestCheckResourceAttr("lettermint_domain.test", "dkim_transition.type", transitionType),
 			resource.TestCheckResourceAttr("lettermint_domain.test", "dkim_transition.state", state),
 			resource.TestCheckResourceAttr("data.lettermint_domain.test", "dkim_transition.type", transitionType),
 			resource.TestCheckResourceAttr("data.lettermint_domain.test", "dkim_transition.state", state),
-			// A read does not request the DNS records, so the records from the create response stay in state.
-			resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.#", "1"),
-			resource.TestCheckResourceAttr("lettermint_domain.test", "dns_records.0.id", testRecordID),
+			recordChecks,
 		)
 	}
 	emptyPlan := resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()}}

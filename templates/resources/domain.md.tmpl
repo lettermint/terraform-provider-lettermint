@@ -23,7 +23,7 @@ When you remove `project_ids` from the configuration, the provider stops managin
 
 `dkim_transition` shows the DKIM upgrade or key rotation that is in progress. A refresh also shows one that started outside Terraform, without a planned change. Start, activate, or cancel an upgrade, or rotate the key, with the `lettermint_start_domain_dkim_upgrade`, `lettermint_activate_domain_dkim_upgrade`, `lettermint_cancel_domain_dkim_upgrade`, and `lettermint_rotate_domain_dkim_key` actions.
 
-A domain read does not request DNS records, so `dns_records` does not get the DKIM CNAME records of an upgrade. See the [domain DNS guide](../guides/domain-dns.md#dkim-upgrade-and-key-rotation).
+Refresh the domain after starting an upgrade to see the DKIM CNAME records returned by Lettermint in `dns_records`. See the [domain DNS guide](../guides/domain-dns.md#dkim-upgrade-and-key-rotation).
 
 {{ .SchemaMarkdown | trimspace }}
 
@@ -31,6 +31,6 @@ A domain read does not request DNS records, so `dns_records` does not get the DK
 
 {{ codefile "shell" "examples/resources/lettermint_domain/import.sh" }}
 
-An imported domain cannot recover `dns_records`. The provider does not request the optional DNS record relationship during a domain read.
+Import and refresh request `dns_records` from Lettermint. This does not import records into your DNS provider. Review any dependent DNS resource changes before applying.
 
 An imported domain does not manage `project_ids`. Add `project_ids` to the configuration and apply it to set the projects.

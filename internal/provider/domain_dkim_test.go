@@ -12,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"github.com/lettermint/lettermint-go/v3"
 )
 
@@ -222,8 +223,8 @@ func TestDomainModelMapsDKIMTransition(t *testing.T) {
 }
 
 // TestDomainReadShowsDKIMTransitionAndKeepsDNSRecords covers an upgrade that
-// started outside Terraform. The read reports the transition, and it keeps the
-// DNS records in state, because it does not request the DNS records.
+// started outside Terraform. If the response omits the requested DNS
+// records, the provider must retain those it already has.
 func TestDomainReadShowsDKIMTransitionAndKeepsDNSRecords(t *testing.T) {
 	t.Parallel()
 
@@ -240,7 +241,7 @@ func TestDomainReadShowsDKIMTransitionAndKeepsDNSRecords(t *testing.T) {
 	if response.Diagnostics.HasError() {
 		t.Fatalf("read diagnostics = %v", response.Diagnostics)
 	}
-	if call := (*calls)[0]; call.method != http.MethodGet || call.path != "/v1/domains/domain-1" || call.query != "" {
+	if call := (*calls)[0]; call.method != http.MethodGet || call.path != "/v1/domains/domain-1" || call.query != "include=dnsRecords" {
 		t.Fatalf("request = %s %s?%s", call.method, call.path, call.query)
 	}
 
@@ -256,6 +257,49 @@ func TestDomainReadShowsDKIMTransitionAndKeepsDNSRecords(t *testing.T) {
 	}
 	if domainDNSRecordID(t, actual.DNSRecords) != "record-1" {
 		t.Fatalf("DNS records were not preserved: %#v", actual.DNSRecords)
+	}
+}
+
+func TestDomainImportAndRefreshDNSRecords(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	r, calls := domainProjectsTestResource(t,
+		dkimDomainJSON("legacy_txt", "null", dkimLegacyRecord),
+		dkimDomainJSON("managed_cname", "null", dkimCNAMERecord1+","+dkimCNAMERecord2),
+	)
+	schema := domainProjectsTestSchema(t)
+	imported := resource.ImportStateResponse{State: tfsdk.State{
+		Schema: schema.Schema, Raw: tftypes.NewValue(schema.Schema.Type().TerraformType(ctx), nil),
+	}}
+	r.ImportState(ctx, resource.ImportStateRequest{ID: "domain-1"}, &imported)
+	if imported.Diagnostics.HasError() {
+		t.Fatal(imported.Diagnostics)
+	}
+	state := imported.State
+	for i, want := range [][]string{{"record-1"}, {"record-2", "record-3"}} {
+		resp := resource.ReadResponse{State: state}
+		r.Read(ctx, resource.ReadRequest{State: state}, &resp)
+		if resp.Diagnostics.HasError() {
+			t.Fatal(resp.Diagnostics)
+		}
+		if call := (*calls)[i]; call.method != http.MethodGet || call.path != "/v1/domains/domain-1" || call.query != "include=dnsRecords" {
+			t.Fatalf("request = %#v", call)
+		}
+		state = resp.State
+		var model domainResourceModel
+		if diags := state.Get(ctx, &model); diags.HasError() {
+			t.Fatal(diags)
+		}
+		if !model.ProjectIDs.IsNull() {
+			t.Fatal("import started managing project assignments")
+		}
+		var ids []string
+		for _, record := range model.DNSRecords.Elements() {
+			ids = append(ids, record.(types.Object).Attributes()["id"].(types.String).ValueString())
+		}
+		if !slices.Equal(ids, want) {
+			t.Fatalf("read %d: record IDs = %v, want %v", i, ids, want)
+		}
 	}
 }
 

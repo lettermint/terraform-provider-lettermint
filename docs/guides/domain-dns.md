@@ -6,7 +6,7 @@ description: |-
 
 # Domain DNS setup
 
-Create a `lettermint_domain` resource first. The create response can contain the computed `dns_records` list.
+Create or import a `lettermint_domain` resource. The computed `dns_records` list contains the DNS records returned by Lettermint.
 
 Use each returned record with your selected DNS provider. Use the record ID as a stable collection key when possible. Terraform does not know these keys before Lettermint creates the domain. A second apply can be necessary.
 
@@ -19,7 +19,7 @@ Terraform actions require Terraform 1.14 or later.
 
 The domain read operation can omit the optional DNS record relationship. The provider keeps the records that are already in state. It clears them only when the API returns an empty array.
 
-This provider does not add `include=dnsRecords` to a domain read. Therefore, an imported domain cannot recover DNS records. This is a provider limit, not a limit of the current Go SDK. Keep this limit in mind before you import a domain.
+The domain resource requests `include=dnsRecords` on import and refresh. Existing imports pick up the records on the next refresh. This does not take ownership of records at your DNS provider. If you use `dns_records` to configure another provider, review the plan for changes to those resources before applying.
 
 ## DKIM upgrade and key rotation
 
@@ -88,10 +88,6 @@ Invoke `lettermint_rotate_domain_dkim_key` for a domain whose `dkim_mode` is `ma
 
 ### DNS records during a DKIM upgrade
 
-The DKIM endpoints return the DNS records of the domain, but an action cannot change the state of the `lettermint_domain` resource. A domain read does not request DNS records. Therefore, `dns_records` keeps the records from the create response during and after an upgrade:
+DKIM actions report progress but cannot change the domain resource state directly. On the next refresh, `dns_records` reflects the records Lettermint returns, including migration CNAMEs during an upgrade.
 
-- The two DKIM CNAME records of an upgrade are not added to `dns_records`. Take them from the progress output of the start action.
-- A cancelled upgrade does not change `dns_records`.
-- The old DKIM TXT record stays in `dns_records` after the upgrade completes. If a DNS resource uses `dns_records`, add the CNAME records to your configuration. After the upgrade completes, leave out the record whose `purpose` is `dkim_legacy`.
-
-The rule that clears `dns_records` when the API returns an empty array does not apply here, because a domain read never returns DNS records.
+Keep the legacy TXT record published until the upgrade completes. Review the DNS plan after an upgrade completes or is cancelled, as records that Lettermint no longer returns may be removed from dependent DNS resources.

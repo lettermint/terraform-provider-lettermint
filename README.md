@@ -110,9 +110,9 @@ Terraform does not know the DNS record collection keys before Lettermint creates
 
 A later domain read can omit the optional DNS record relationship. The provider keeps the records that are already in state. It clears the records only when the API returns an empty array.
 
-This provider does not recover DNS records on import. See the [domain DNS guide](docs/guides/domain-dns.md) for the complete flow.
+The domain resource requests DNS records on import and refresh. See the [domain DNS guide](docs/guides/domain-dns.md) for the complete flow.
 
-The computed `dkim_transition` attribute shows a DKIM upgrade or key rotation in progress, also one that started outside Terraform. A domain read does not add the DKIM CNAME records of an upgrade to `dns_records`. See [DKIM upgrade and key rotation](docs/guides/domain-dns.md#dkim-upgrade-and-key-rotation).
+The computed `dkim_transition` attribute shows a DKIM upgrade or key rotation in progress, also one that started outside Terraform. Refresh the domain to see the DKIM CNAME records returned during an upgrade. See [DKIM upgrade and key rotation](docs/guides/domain-dns.md#dkim-upgrade-and-key-rotation).
 
 ## Provider Scope
 
