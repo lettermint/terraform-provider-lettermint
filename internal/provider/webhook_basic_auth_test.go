@@ -142,11 +142,14 @@ func TestWebhookCredentialsDoNotEnterState(t *testing.T) {
 					t.Fatal("incorrect webhook request boundary")
 				}
 				body := requestJSON(request)
+				if _, present := body["delivery_mode_filter"]; present {
+					t.Fatal("unconfigured filter must not be sent")
+				}
 				got, present := body["basic_auth"]
 				if present != (mode != "retain") || !reflect.DeepEqual(got, expectedAuth) {
 					t.Fatal("incorrect credential request state")
 				}
-				data := map[string]any{"id": testWebhookID, "scope": "route", "route_id": testRouteID, "project_ids": []any{}, "route_ids": []any{testRouteID}, "name": "Delivery events", "url": "https://example.com/webhook", "events": []any{"message.delivered"}, "enabled": true, "include_machine_events": false, "delivery_mode_filter": "all", "has_basic_auth": mode != "clear", "last_called_at": nil, "created_at": "2026-10-02T00:00:00Z", "updated_at": "2026-10-02T00:00:00Z"}
+				data := map[string]any{"id": testWebhookID, "scope": "route", "route_id": testRouteID, "project_ids": []any{}, "route_ids": []any{testRouteID}, "name": "Delivery events", "url": "https://example.com/webhook", "events": []any{"message.delivered"}, "enabled": true, "include_machine_events": false, "delivery_mode_filter": "live", "has_basic_auth": mode != "clear", "last_called_at": nil, "created_at": "2026-10-02T00:00:00Z", "updated_at": "2026-10-02T00:00:00Z"}
 				status := http.StatusOK
 				if mode == "create" {
 					status = http.StatusCreated
@@ -234,7 +237,7 @@ func TestAccWebhookBasicAuth(t *testing.T) {
 				t.Fatal("wrong Basic Auth request during apply")
 			}
 			if data == nil {
-				data = map[string]any{"id": testWebhookID, "scope": "route", "route_id": testRouteID, "route_ids": []any{testRouteID}, "project_ids": []any{}, "delivery_mode_filter": "all", "secret": "whsec_test", "last_called_at": nil, "created_at": "2026-10-02T00:00:00Z", "updated_at": "2026-10-02T00:00:00Z"}
+				data = map[string]any{"id": testWebhookID, "scope": "route", "route_id": testRouteID, "route_ids": []any{testRouteID}, "project_ids": []any{}, "delivery_mode_filter": "live", "secret": "whsec_test", "last_called_at": nil, "created_at": "2026-10-02T00:00:00Z", "updated_at": "2026-10-02T00:00:00Z"}
 			}
 			for key, value := range body {
 				if key != "basic_auth" {

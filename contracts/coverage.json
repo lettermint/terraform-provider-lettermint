@@ -3700,7 +3700,7 @@
     {
       "key": "team#/components/schemas/StoreWebhookData/properties/delivery_mode_filter",
       "source_pointer": "/components/schemas/StoreWebhookData/properties/delivery_mode_filter",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreWebhookData/properties/enabled",
@@ -4470,7 +4470,7 @@
     {
       "key": "team#/components/schemas/UpdateWebhookData/properties/delivery_mode_filter",
       "source_pointer": "/components/schemas/UpdateWebhookData/properties/delivery_mode_filter",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateWebhookData/properties/enabled",
@@ -4550,7 +4550,7 @@
     {
       "key": "team#/components/schemas/WebhookData/properties/delivery_mode_filter",
       "source_pointer": "/components/schemas/WebhookData/properties/delivery_mode_filter",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/WebhookData/properties/enabled",
@@ -4795,7 +4795,7 @@
     {
       "key": "team#/components/schemas/WebhookListData/properties/delivery_mode_filter",
       "source_pointer": "/components/schemas/WebhookListData/properties/delivery_mode_filter",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/WebhookListData/properties/enabled",
@@ -4875,7 +4875,7 @@
     {
       "key": "team#/components/schemas/WebhookSecretData/properties/delivery_mode_filter",
       "source_pointer": "/components/schemas/WebhookSecretData/properties/delivery_mode_filter",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/WebhookSecretData/properties/enabled",

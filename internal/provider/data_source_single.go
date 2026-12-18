@@ -58,6 +58,7 @@ type webhookDataSourceModel struct {
 	Enabled              types.Bool   `tfsdk:"enabled"`
 	IncludeMachineEvents types.Bool   `tfsdk:"include_machine_events"`
 	HasBasicAuth         types.Bool   `tfsdk:"has_basic_auth"`
+	DeliveryModeFilter   types.String `tfsdk:"delivery_mode_filter"`
 	LastCalledAt         types.String `tfsdk:"last_called_at"`
 	CreatedAt            types.String `tfsdk:"created_at"`
 	UpdatedAt            types.String `tfsdk:"updated_at"`
@@ -226,8 +227,9 @@ func (d *webhookDataSource) Schema(_ context.Context, _ datasource.SchemaRequest
 	resp.Schema = schema.Schema{Description: "Read one route-scoped Lettermint webhook.", Attributes: map[string]schema.Attribute{
 		"id": schema.StringAttribute{Required: true}, "route_id": schema.StringAttribute{Computed: true}, "name": schema.StringAttribute{Computed: true}, "url": schema.StringAttribute{Computed: true},
 		"events": schema.ListAttribute{Computed: true, ElementType: types.StringType}, "enabled": schema.BoolAttribute{Computed: true}, "include_machine_events": schema.BoolAttribute{Computed: true},
-		"has_basic_auth": schema.BoolAttribute{Computed: true, Description: "Whether the webhook has Basic Auth credentials. The API does not return the credentials."},
-		"last_called_at": schema.StringAttribute{Computed: true}, "created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true},
+		"delivery_mode_filter": schema.StringAttribute{Computed: true, Description: "Message delivery modes accepted by this webhook (`live`, `sandbox`, or `both`)."},
+		"has_basic_auth":       schema.BoolAttribute{Computed: true, Description: "Whether the webhook has Basic Auth credentials. The API does not return the credentials."},
+		"last_called_at":       schema.StringAttribute{Computed: true}, "created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true},
 	}}
 }
 func (d *webhookDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
