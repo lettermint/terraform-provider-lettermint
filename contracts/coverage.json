@@ -2745,7 +2745,7 @@
     {
       "key": "team#/components/schemas/ProjectData/properties/delivery_mode",
       "source_pointer": "/components/schemas/ProjectData/properties/delivery_mode",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectData/properties/domains",
@@ -2825,7 +2825,7 @@
     {
       "key": "team#/components/schemas/ProjectListData/properties/delivery_mode",
       "source_pointer": "/components/schemas/ProjectListData/properties/delivery_mode",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/ProjectListData/properties/domains_count",
@@ -3555,7 +3555,7 @@
     {
       "key": "team#/components/schemas/StoreProjectData/properties/delivery_mode",
       "source_pointer": "/components/schemas/StoreProjectData/properties/delivery_mode",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/StoreProjectData/properties/initial_routes",
@@ -4260,7 +4260,7 @@
     {
       "key": "team#/components/schemas/UpdateProjectData/properties/delivery_mode",
       "source_pointer": "/components/schemas/UpdateProjectData/properties/delivery_mode",
-      "status": "intentionally-excluded"
+      "status": "implemented"
     },
     {
       "key": "team#/components/schemas/UpdateProjectData/properties/name",

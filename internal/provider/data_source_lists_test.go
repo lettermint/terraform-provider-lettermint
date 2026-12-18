@@ -63,9 +63,9 @@ func TestProjectsDataSourceUsesDocumentedQueriesAndPagination(t *testing.T) {
 		if !reflect.DeepEqual(request.URL.Query(), expectedQuery) {
 			t.Errorf("query = %#v, want %#v", request.URL.Query(), expectedQuery)
 		}
-		body := `{"data":[{"id":"project-1","name":"One","smtp_enabled":true,"routes_count":1,"domains_count":1,"last_28_days":{},"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":10,"next_cursor":"next-page","next_page_url":null,"prev_cursor":null,"prev_page_url":null}`
+		body := `{"data":[{"id":"project-1","name":"One","delivery_mode":"sandbox","smtp_enabled":true,"routes_count":1,"domains_count":1,"last_28_days":{},"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":10,"next_cursor":"next-page","next_page_url":null,"prev_cursor":null,"prev_page_url":null}`
 		if requestCount == 2 {
-			body = `{"data":[{"id":"project-2","name":"Two","smtp_enabled":false,"routes_count":0,"domains_count":0,"last_28_days":{},"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":10,"next_cursor":null,"next_page_url":null,"prev_cursor":"previous-page","prev_page_url":null}`
+			body = `{"data":[{"id":"project-2","name":"Two","delivery_mode":"live","smtp_enabled":false,"routes_count":0,"domains_count":0,"last_28_days":{},"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":10,"next_cursor":null,"next_page_url":null,"prev_cursor":"previous-page","prev_page_url":null}`
 		}
 		return &http.Response{
 			StatusCode: http.StatusOK,
@@ -98,6 +98,9 @@ func TestProjectsDataSourceUsesDocumentedQueriesAndPagination(t *testing.T) {
 	}
 	if len(state.Projects) != 2 || state.Projects[0].ID.ValueString() != "project-1" || state.Projects[1].ID.ValueString() != "project-2" {
 		t.Fatalf("projects = %#v", state.Projects)
+	}
+	if state.Projects[0].DeliveryMode.ValueString() != "sandbox" || state.Projects[1].DeliveryMode.ValueString() != "live" {
+		t.Fatalf("unexpected delivery modes: %#v", state.Projects)
 	}
 }
 

@@ -37,6 +37,7 @@ data "lettermint_projects" "all" {
 Read-Only:
 
 - `created_at` (String)
+- `delivery_mode` (String) Project delivery mode (live or sandbox).
 - `domains_count` (Number)
 - `id` (String)
 - `name` (String)

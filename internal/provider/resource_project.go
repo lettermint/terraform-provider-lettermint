@@ -31,6 +31,7 @@ type projectResourceModel struct {
 	ID                 types.String `tfsdk:"id"`
 	Name               types.String `tfsdk:"name"`
 	SMTPEnabled        types.Bool   `tfsdk:"smtp_enabled"`
+	DeliveryMode       types.String `tfsdk:"delivery_mode"`
 	InitialRoutes      types.String `tfsdk:"initial_routes"`
 	ShortToken         types.Bool   `tfsdk:"short_token"`
 	RedactEmailContent types.Bool   `tfsdk:"redact_email_content"`
@@ -66,6 +67,12 @@ func (r *projectResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
 				Description: "Whether SMTP sending is enabled.",
+			},
+			"delivery_mode": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "Set to `sandbox` to simulate delivery or `live` to send to recipients. If omitted, Lettermint creates a live project and the provider leaves existing projects in their current mode.",
+				Validators:  enum("live", "sandbox"),
 			},
 			"initial_routes": schema.StringAttribute{
 				Optional:      true,
@@ -119,6 +126,7 @@ func (r *projectResource) Create(ctx context.Context, req resource.CreateRequest
 	result, err := r.client.Projects.Create(ctx, lettermint.StoreProjectData{
 		Name:          plan.Name.ValueString(),
 		SMTPEnabled:   boolPointer(plan.SMTPEnabled),
+		DeliveryMode:  (*lettermint.DeliveryMode)(stringPointer(plan.DeliveryMode)),
 		InitialRoutes: initialRoutes(plan.InitialRoutes),
 		ShortToken:    boolPointer(plan.ShortToken),
 	})
@@ -173,6 +181,10 @@ func (r *projectResource) Read(ctx context.Context, req resource.ReadRequest, re
 func (r *projectResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	var plan projectResourceModel
 	var state projectResourceModel
+	// An unconfigured mode belongs to Lettermint. Never send a value copied
+	// from prior state when updating an unrelated setting.
+	var deliveryMode types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("delivery_mode"), &deliveryMode)...)
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
@@ -182,6 +194,7 @@ func (r *projectResource) Update(ctx context.Context, req resource.UpdateRequest
 	result, err := r.client.Projects.Update(ctx, state.ID.ValueString(), lettermint.UpdateProjectData{
 		Name:               knownString(plan.Name),
 		SMTPEnabled:        knownBool(plan.SMTPEnabled),
+		DeliveryMode:       knownEnum[lettermint.DeliveryMode](deliveryMode),
 		RedactEmailContent: knownBool(plan.RedactEmailContent),
 	})
 	if err != nil {
@@ -215,6 +228,7 @@ func projectModelFromAPI(project lettermint.ProjectData, previous projectResourc
 	previous.ID = stringValue(project.ID)
 	previous.Name = stringValue(project.Name)
 	previous.SMTPEnabled = types.BoolValue(project.SMTPEnabled)
+	previous.DeliveryMode = stringValue(string(project.DeliveryMode))
 	previous.RedactEmailContent = types.BoolValue(project.RedactEmailContent)
 	previous.DefaultRouteID = nullableString(project.DefaultRouteID)
 	previous.TokenGeneratedAt = nullableString(project.TokenGeneratedAt)

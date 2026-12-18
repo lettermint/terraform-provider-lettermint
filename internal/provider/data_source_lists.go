@@ -28,6 +28,7 @@ type projectListModel struct {
 	ID           types.String `tfsdk:"id"`
 	Name         types.String `tfsdk:"name"`
 	SMTPEnabled  types.Bool   `tfsdk:"smtp_enabled"`
+	DeliveryMode types.String `tfsdk:"delivery_mode"`
 	RoutesCount  types.Int64  `tfsdk:"routes_count"`
 	DomainsCount types.Int64  `tfsdk:"domains_count"`
 	CreatedAt    types.String `tfsdk:"created_at"`
@@ -121,7 +122,8 @@ func (d *projectsDataSource) Schema(_ context.Context, _ datasource.SchemaReques
 		"search": schema.StringAttribute{Optional: true}, "sort": sortAttribute("name", "-name", "created_at", "-created_at"), "page_size": pageSizeAttribute(),
 		"projects": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{Computed: true}, "name": schema.StringAttribute{Computed: true}, "smtp_enabled": schema.BoolAttribute{Computed: true},
-			"routes_count": schema.Int64Attribute{Computed: true}, "domains_count": schema.Int64Attribute{Computed: true}, "created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true},
+			"delivery_mode": schema.StringAttribute{Computed: true, Description: "Project delivery mode (live or sandbox)."},
+			"routes_count":  schema.Int64Attribute{Computed: true}, "domains_count": schema.Int64Attribute{Computed: true}, "created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true},
 		}}},
 	}}
 }
@@ -145,7 +147,7 @@ func (d *projectsDataSource) Read(ctx context.Context, req datasource.ReadReques
 			appendClientDiagnostic(&resp.Diagnostics, "Cannot list projects", err)
 			return
 		}
-		config.Projects = append(config.Projects, projectListModel{ID: stringValue(item.ID), Name: stringValue(item.Name), SMTPEnabled: types.BoolValue(item.SMTPEnabled), RoutesCount: types.Int64Value(int64(item.RoutesCount)), DomainsCount: types.Int64Value(int64(item.DomainsCount)), CreatedAt: stringValue(item.CreatedAt), UpdatedAt: stringValue(item.UpdatedAt)})
+		config.Projects = append(config.Projects, projectListModel{ID: stringValue(item.ID), Name: stringValue(item.Name), SMTPEnabled: types.BoolValue(item.SMTPEnabled), DeliveryMode: stringValue(string(item.DeliveryMode)), RoutesCount: types.Int64Value(int64(item.RoutesCount)), DomainsCount: types.Int64Value(int64(item.DomainsCount)), CreatedAt: stringValue(item.CreatedAt), UpdatedAt: stringValue(item.UpdatedAt)})
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &config)...)
 }
