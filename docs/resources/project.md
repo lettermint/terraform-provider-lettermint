@@ -50,6 +50,8 @@ The API returns `api_token` only when it creates the project. Store the value se
 
 ## Import
 
+Omit `initial_routes` and `short_token` when importing a project. The API does not return these creation options. Setting either option after import requests replacement. Set `smtp_enabled` to match the existing project.
+
 ```shell
 terraform import lettermint_project.application 00000000-0000-4000-8000-000000000000
 ```
