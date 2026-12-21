@@ -19,4 +19,6 @@ The API returns `api_token` only when it creates the project. Store the value se
 
 ## Import
 
+Omit `initial_routes` and `short_token` when importing a project. The API does not return these creation options. Setting either option after import requests replacement. Set `smtp_enabled` to match the existing project.
+
 {{ codefile "shell" "examples/resources/lettermint_project/import.sh" }}
