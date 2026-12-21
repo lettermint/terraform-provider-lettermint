@@ -13,6 +13,19 @@ Manage a Lettermint project.
 
 {{ tffile "examples/resources/lettermint_project/resource.tf" }}
 
+## Sandbox delivery
+
+```terraform
+resource "lettermint_project" "staging" {
+  name          = "Staging"
+  delivery_mode = "sandbox"
+}
+```
+
+[Sandbox mode](https://lettermint.co/docs/platform/projects-and-routes/sandbox-mode) requires a paid plan. It simulates email delivery for both SMTP and API messages. Webhooks that accept sandbox events still make real HTTP requests.
+
+Changing the mode updates the existing project. Messages keep the mode they had when accepted, including scheduled messages. Switching to `live` allows new messages to reach real recipients. Omit `delivery_mode` on import to keep the current mode.
+
 {{ .SchemaMarkdown | trimspace }}
 
 The API returns `api_token` only when it creates the project. Store the value securely. An import cannot recover it.

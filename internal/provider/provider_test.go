@@ -43,7 +43,11 @@ func TestProviderSurfaceIsCurrentSDKSubset(t *testing.T) {
 
 	var projectSchema resource.SchemaResponse
 	(&projectResource{}).Schema(context.Background(), resource.SchemaRequest{}, &projectSchema)
-	for _, excluded := range []string{"delivery_mode", "routes", "domains", "last_28_days"} {
+	mode, ok := projectSchema.Schema.Attributes["delivery_mode"].(resourceschema.StringAttribute)
+	if !ok || !mode.Optional || !mode.Computed || mode.Default != nil {
+		t.Fatal("delivery_mode must be optional and computed without a provider default")
+	}
+	for _, excluded := range []string{"routes", "domains", "last_28_days"} {
 		if _, ok := projectSchema.Schema.Attributes[excluded]; ok {
 			t.Errorf("project field %q must not be exposed", excluded)
 		}

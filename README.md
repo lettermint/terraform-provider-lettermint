@@ -118,7 +118,7 @@ The computed `dkim_transition` attribute shows a DKIM upgrade or key rotation in
 
 This provider uses the Lettermint Go SDK v3 (`github.com/lettermint/lettermint-go/v3`). It creates one SDK client with the team token and does not use a second HTTP client. The client's HTTP transport retries requests that the API rejects with HTTP 429.
 
-This provider supports webhook Basic Auth through write-only credentials. It does not include delivery modes, expanded webhook scopes, relationship reads, sending, messages, statistics, suppressions, webhook deliveries, token or secret rotation, webhook tests, or team role duplication. These are provider exclusions, not limits of the current Go SDK. See [`contracts/coverage.json`](contracts/coverage.json) for the complete operation and field classification.
+This provider supports webhook Basic Auth through write-only credentials. Projects support live and sandbox delivery. The provider does not include webhook delivery mode filters, expanded webhook scopes, relationship reads, sending, messages, statistics, suppressions, webhook deliveries, token or secret rotation, webhook tests, or team role duplication. These are provider exclusions, not limits of the current Go SDK. See [`contracts/coverage.json`](contracts/coverage.json) for the complete operation and field classification.
 
 The `lettermint_webhooks` data source follows the documented `cursor` parameter of the webhook list API and returns the webhooks of every page.
 

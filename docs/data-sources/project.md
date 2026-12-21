@@ -25,6 +25,7 @@ data "lettermint_project" "application" {
 
 - `created_at` (String)
 - `default_route_id` (String)
+- `delivery_mode` (String) Project delivery mode (live or sandbox).
 - `id` (String) The ID of this resource.
 - `name` (String)
 - `redact_email_content` (Boolean)

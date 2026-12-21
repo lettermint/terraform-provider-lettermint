@@ -29,6 +29,7 @@ type projectDataSourceModel struct {
 	ID                 types.String `tfsdk:"id"`
 	Name               types.String `tfsdk:"name"`
 	SMTPEnabled        types.Bool   `tfsdk:"smtp_enabled"`
+	DeliveryMode       types.String `tfsdk:"delivery_mode"`
 	RedactEmailContent types.Bool   `tfsdk:"redact_email_content"`
 	DefaultRouteID     types.String `tfsdk:"default_route_id"`
 	TokenGeneratedAt   types.String `tfsdk:"token_generated_at"`
@@ -111,6 +112,7 @@ func (d *projectDataSource) Configure(_ context.Context, req datasource.Configur
 func (d *projectDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{Description: "Read one Lettermint project.", Attributes: map[string]schema.Attribute{
 		"id": schema.StringAttribute{Required: true}, "name": schema.StringAttribute{Computed: true}, "smtp_enabled": schema.BoolAttribute{Computed: true},
+		"delivery_mode":        schema.StringAttribute{Computed: true, Description: "Project delivery mode (live or sandbox)."},
 		"redact_email_content": schema.BoolAttribute{Computed: true}, "default_route_id": schema.StringAttribute{Computed: true},
 		"token_generated_at": schema.StringAttribute{Computed: true}, "token_last_used_at": schema.StringAttribute{Computed: true}, "token_last_used_ip": schema.StringAttribute{Computed: true},
 		"created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true},
@@ -140,7 +142,7 @@ func (d *projectDataSource) Read(ctx context.Context, req datasource.ReadRequest
 		return
 	}
 	project := *result
-	state := projectDataSourceModel{ID: stringValue(project.ID), Name: stringValue(project.Name), SMTPEnabled: types.BoolValue(project.SMTPEnabled), RedactEmailContent: types.BoolValue(project.RedactEmailContent), DefaultRouteID: nullableString(project.DefaultRouteID), TokenGeneratedAt: nullableString(project.TokenGeneratedAt), TokenLastUsedAt: nullableString(project.TokenLastUsedAt), TokenLastUsedIP: nullableString(project.TokenLastUsedIP), CreatedAt: stringValue(project.CreatedAt), UpdatedAt: stringValue(project.UpdatedAt), TrackingDomain: projectTrackingDomainObject(project.TrackingDomain)}
+	state := projectDataSourceModel{ID: stringValue(project.ID), Name: stringValue(project.Name), SMTPEnabled: types.BoolValue(project.SMTPEnabled), DeliveryMode: stringValue(string(project.DeliveryMode)), RedactEmailContent: types.BoolValue(project.RedactEmailContent), DefaultRouteID: nullableString(project.DefaultRouteID), TokenGeneratedAt: nullableString(project.TokenGeneratedAt), TokenLastUsedAt: nullableString(project.TokenLastUsedAt), TokenLastUsedIP: nullableString(project.TokenLastUsedIP), CreatedAt: stringValue(project.CreatedAt), UpdatedAt: stringValue(project.UpdatedAt), TrackingDomain: projectTrackingDomainObject(project.TrackingDomain)}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 

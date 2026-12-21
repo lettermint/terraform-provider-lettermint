@@ -456,6 +456,9 @@ func TestProjectDataSourceReadsTrackingDomain(t *testing.T) {
 			if diags := response.State.Get(context.Background(), &state); diags.HasError() {
 				t.Fatalf("state diagnostics = %v", diags)
 			}
+			if state.DeliveryMode.ValueString() != "live" {
+				t.Fatalf("delivery_mode = %v, want live", state.DeliveryMode)
+			}
 			if testCase.wantNull {
 				if !state.TrackingDomain.IsNull() {
 					t.Fatalf("tracking_domain = %v, want null", state.TrackingDomain)
