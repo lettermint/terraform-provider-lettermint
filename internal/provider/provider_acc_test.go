@@ -49,7 +49,11 @@ func (a *acceptanceAPI) RoundTrip(request *http.Request) (*http.Response, error)
 	if request.Header.Get("Authorization") != "Bearer test-token" {
 		return apiResponse(request, http.StatusUnauthorized, map[string]any{"message": "Unauthorized."})
 	}
-	if request.URL.RawQuery != "" {
+	wantQuery := ""
+	if request.Method == http.MethodGet && request.URL.EscapedPath() == "/v1/domains/"+testDomainID {
+		wantQuery = "include=dnsRecords"
+	}
+	if request.URL.RawQuery != wantQuery {
 		a.t.Errorf("unexpected query for %s %s: %s", request.Method, request.URL.EscapedPath(), request.URL.RawQuery)
 	}
 	path := request.URL.EscapedPath()
@@ -104,9 +108,7 @@ func (a *acceptanceAPI) RoundTrip(request *http.Request) (*http.Response, error)
 		if a.domain == nil {
 			return apiResponse(request, http.StatusNotFound, map[string]any{"message": "Not found."})
 		}
-		response := cloneMap(a.domain)
-		delete(response, "dns_records")
-		return apiResponse(request, http.StatusOK, response)
+		return apiResponse(request, http.StatusOK, a.domain)
 	case request.Method == http.MethodDelete && path == "/v1/domains/"+testDomainID:
 		a.domain = nil
 		return apiResponse(request, http.StatusOK, map[string]any{"message": "Domain deleted successfully."})
@@ -344,10 +346,9 @@ func TestAccCurrentSDKSubset(t *testing.T) {
 				ImportStateVerifyIgnore: []string{"api_token", "initial_routes", "short_token"},
 			},
 			{
-				ResourceName:            "lettermint_domain.test",
-				ImportState:             true,
-				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"dns_records"},
+				ResourceName:      "lettermint_domain.test",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 			{
 				ResourceName:      "lettermint_route.test",

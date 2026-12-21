@@ -292,23 +292,24 @@ func TestDomainReadProjects(t *testing.T) {
 		wantNull  bool
 	}{
 		{
-			name:     "not managed",
-			previous: types.SetNull(types.StringType),
-			response: domainResponse(""),
-			wantNull: true,
+			name:      "not managed",
+			previous:  types.SetNull(types.StringType),
+			response:  domainResponse(""),
+			wantQuery: "include=dnsRecords",
+			wantNull:  true,
 		},
 		{
 			name:      "assigned in the dashboard",
 			previous:  projectIDSet(testProjectA),
 			response:  domainResponse(`[{"id":"` + testProjectA + `","name":"A"},{"id":"` + testProjectB + `","name":"B"}]`),
-			wantQuery: "include=projects",
+			wantQuery: "include=dnsRecords%2Cprojects",
 			wantIDs:   []string{testProjectA, testProjectB},
 		},
 		{
 			name:      "unrestricted",
 			previous:  projectIDSet(testProjectA),
 			response:  domainResponse(`[]`),
-			wantQuery: "include=projects",
+			wantQuery: "include=dnsRecords%2Cprojects",
 			wantIDs:   nil,
 		},
 	} {
