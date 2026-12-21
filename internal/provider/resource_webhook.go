@@ -39,6 +39,7 @@ type webhookResourceModel struct {
 	BasicAuth            types.Object `tfsdk:"basic_auth"`
 	BasicAuthVersion     types.Int64  `tfsdk:"basic_auth_version"`
 	HasBasicAuth         types.Bool   `tfsdk:"has_basic_auth"`
+	DeliveryModeFilter   types.String `tfsdk:"delivery_mode_filter"`
 	Secret               types.String `tfsdk:"secret"`
 	LastCalledAt         types.String `tfsdk:"last_called_at"`
 	CreatedAt            types.String `tfsdk:"created_at"`
@@ -76,6 +77,12 @@ func webhookResourceSchema() schema.Schema {
 			},
 			"enabled":                schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether the webhook is enabled."},
 			"include_machine_events": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether machine events are included."},
+			"delivery_mode_filter": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "Which message events to deliver: `live`, `sandbox`, or `both`. If omitted, Lettermint defaults new webhooks to `live` and the provider preserves the existing filter on updates.",
+				Validators:  enum("live", "sandbox", "both"),
+			},
 			"basic_auth": schema.SingleNestedAttribute{
 				Optional: true, Sensitive: true, WriteOnly: true,
 				Description: "Basic Auth credentials for webhook delivery. Terraform does not store these credentials in state. Increment basic_auth_version to rotate them. To remove them, set this value to null and increment basic_auth_version.",
@@ -124,6 +131,7 @@ func (r *webhookResource) Create(ctx context.Context, req resource.CreateRequest
 		Events:               events,
 		Enabled:              knownBool(plan.Enabled),
 		IncludeMachineEvents: knownBool(plan.IncludeMachineEvents),
+		DeliveryModeFilter:   knownEnum[lettermint.WebhookDeliveryModeFilter](plan.DeliveryModeFilter),
 		BasicAuth:            credentials,
 	})
 	if err != nil {
@@ -165,6 +173,9 @@ func (r *webhookResource) Update(ctx context.Context, req resource.UpdateRequest
 	events := webhookEvents(ctx, plan.Events, &resp.Diagnostics)
 	var basicAuth types.Object
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("basic_auth"), &basicAuth)...)
+	// Omit the filter on unrelated updates when it is managed outside Terraform.
+	var filter types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("delivery_mode_filter"), &filter)...)
 	credentials := webhookBasicAuthRequest(basicAuth, plan.BasicAuthVersion, state.BasicAuthVersion, true, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
@@ -175,6 +186,7 @@ func (r *webhookResource) Update(ctx context.Context, req resource.UpdateRequest
 		Events:               events,
 		Enabled:              boolPointer(plan.Enabled),
 		IncludeMachineEvents: boolPointer(plan.IncludeMachineEvents),
+		DeliveryModeFilter:   (*lettermint.WebhookDeliveryModeFilter)(stringPointer(filter)),
 		BasicAuth:            credentials,
 	})
 	if err != nil {
@@ -224,6 +236,7 @@ func webhookModelFromAPI(ctx context.Context, webhook lettermint.WebhookData, pr
 	previous.Events = types.ListValueMust(types.StringType, elements)
 	previous.Enabled = types.BoolValue(webhook.Enabled)
 	previous.IncludeMachineEvents = types.BoolValue(webhook.IncludeMachineEvents)
+	previous.DeliveryModeFilter = stringValue(string(webhook.DeliveryModeFilter))
 	previous.BasicAuth = types.ObjectNull(webhookBasicAuthTypes())
 	previous.HasBasicAuth = types.BoolValue(webhook.HasBasicAuth)
 	previous.LastCalledAt = nullableString(webhook.LastCalledAt)
@@ -245,6 +258,7 @@ func webhookDataSourceModelFromAPI(webhook lettermint.WebhookData) webhookDataSo
 		Events:               types.ListValueMust(types.StringType, elements),
 		Enabled:              types.BoolValue(webhook.Enabled),
 		IncludeMachineEvents: types.BoolValue(webhook.IncludeMachineEvents),
+		DeliveryModeFilter:   stringValue(string(webhook.DeliveryModeFilter)),
 		HasBasicAuth:         types.BoolValue(webhook.HasBasicAuth),
 		LastCalledAt:         nullableString(webhook.LastCalledAt),
 		CreatedAt:            stringValue(webhook.CreatedAt),

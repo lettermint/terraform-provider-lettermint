@@ -51,7 +51,11 @@ func TestProviderSurfaceIsCurrentSDKSubset(t *testing.T) {
 
 	var webhookSchema resource.SchemaResponse
 	(&webhookResource{}).Schema(context.Background(), resource.SchemaRequest{}, &webhookSchema)
-	for _, excluded := range []string{"scope", "project_ids", "route_ids", "delivery_mode_filter"} {
+	filter, ok := webhookSchema.Schema.Attributes["delivery_mode_filter"].(resourceschema.StringAttribute)
+	if !ok || !filter.Optional || !filter.Computed || filter.Default != nil {
+		t.Fatal("delivery_mode_filter must be optional and computed without a provider default")
+	}
+	for _, excluded := range []string{"scope", "project_ids", "route_ids"} {
 		if _, ok := webhookSchema.Schema.Attributes[excluded]; ok {
 			t.Errorf("webhook field %q must not be exposed", excluded)
 		}

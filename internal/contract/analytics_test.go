@@ -32,7 +32,12 @@ func TestAnalyticsAndForwardingHaveExplicitCoverage(t *testing.T) {
 	for _, field := range coverage.Fields {
 		fields[field.Key] = field.Status
 	}
-	for _, field := range []string{"ProjectListData/properties/delivery_mode", "StoreProjectData/properties/redact_email_content", "StoreRouteData/properties/settings", "UpdateRouteData/properties/inbound_domain", "WebhookListData/properties/delivery_mode_filter"} {
+	for _, model := range []string{"WebhookData", "WebhookListData", "StoreWebhookData", "UpdateWebhookData", "WebhookSecretData"} {
+		if fields["team#/components/schemas/"+model+"/properties/delivery_mode_filter"] != "implemented" {
+			t.Errorf("missing delivery_mode_filter coverage for %s", model)
+		}
+	}
+	for _, field := range []string{"ProjectListData/properties/delivery_mode", "StoreProjectData/properties/redact_email_content", "StoreRouteData/properties/settings", "UpdateRouteData/properties/inbound_domain"} {
 		if fields["team#/components/schemas/"+field] != "intentionally-excluded" {
 			t.Errorf("missing provider scope decision for %s", field)
 		}

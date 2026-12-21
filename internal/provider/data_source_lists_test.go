@@ -127,9 +127,9 @@ func TestWebhooksDataSourceFollowsDocumentedCursor(t *testing.T) {
 		if !reflect.DeepEqual(request.URL.Query(), expectedQuery) {
 			t.Errorf("query = %#v, want %#v", request.URL.Query(), expectedQuery)
 		}
-		body := `{"data":[{"id":"webhook-1","scope":"route","project_ids":[],"route_ids":["` + testRouteID + `"],"route_id":"` + testRouteID + `","name":"Delivery","url":"https://example.com/hook","events":["message.delivered"],"enabled":false,"last_called_at":null,"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":15,"next_cursor":"next-page","next_page_url":null,"prev_cursor":null,"prev_page_url":null}`
+		body := `{"data":[{"id":"webhook-1","delivery_mode_filter":"sandbox","scope":"route","project_ids":[],"route_ids":["` + testRouteID + `"],"route_id":"` + testRouteID + `","name":"Delivery","url":"https://example.com/hook","events":["message.delivered"],"enabled":false,"last_called_at":null,"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":15,"next_cursor":"next-page","next_page_url":null,"prev_cursor":null,"prev_page_url":null}`
 		if requestCount == 2 {
-			body = `{"data":[{"id":"webhook-2","scope":"route","project_ids":[],"route_ids":["` + testRouteID + `"],"route_id":"` + testRouteID + `","name":"Delivery 2","url":"https://example.com/hook-2","events":["message.delivered"],"enabled":false,"last_called_at":null,"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":15,"next_cursor":null,"next_page_url":null,"prev_cursor":"previous-page","prev_page_url":null}`
+			body = `{"data":[{"id":"webhook-2","delivery_mode_filter":"both","scope":"route","project_ids":[],"route_ids":["` + testRouteID + `"],"route_id":"` + testRouteID + `","name":"Delivery 2","url":"https://example.com/hook-2","events":["message.delivered"],"enabled":false,"last_called_at":null,"created_at":"2026-09-29T00:00:00Z","updated_at":"2026-09-29T00:00:00Z"}],"path":null,"per_page":15,"next_cursor":null,"next_page_url":null,"prev_cursor":"previous-page","prev_page_url":null}`
 		}
 		return &http.Response{
 			StatusCode: http.StatusOK,
@@ -164,5 +164,8 @@ func TestWebhooksDataSourceFollowsDocumentedCursor(t *testing.T) {
 	}
 	if len(state.Webhooks) != 2 || state.Webhooks[0].ID.ValueString() != "webhook-1" || state.Webhooks[1].ID.ValueString() != "webhook-2" {
 		t.Fatalf("webhooks = %#v", state.Webhooks)
+	}
+	if state.Webhooks[0].DeliveryModeFilter.ValueString() != "sandbox" || state.Webhooks[1].DeliveryModeFilter.ValueString() != "both" {
+		t.Fatalf("unexpected delivery mode filters: %#v", state.Webhooks)
 	}
 }

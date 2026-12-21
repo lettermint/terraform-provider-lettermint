@@ -13,6 +13,14 @@ Manage a route-scoped Lettermint webhook.
 
 {{ tffile "examples/resources/lettermint_webhook/resource.tf" }}
 
+## Delivery mode filter
+
+Set `delivery_mode_filter` to `live` for production messages, `sandbox` for simulated messages, or `both` for either. Changing the filter updates the webhook in place. Changing the project delivery mode does not change this filter.
+
+New webhooks default to `live` in Lettermint. Omit the argument when importing an existing webhook to retain its current filter. Set it explicitly if Terraform should manage the filter.
+
+[Sandbox events](https://lettermint.co/docs/platform/projects-and-routes/sandbox-mode#test-webhooks) make real HTTP requests. [Suppression events](https://lettermint.co/docs/platform/webhooks/events#suppression-events) have no sandbox flag and can include addresses from team-wide suppressions. Check your event subscriptions before using a test endpoint.
+
 {{ .SchemaMarkdown | trimspace }}
 
 The API returns `secret` only when it creates the webhook. Store the value securely. An import cannot recover it.

@@ -171,7 +171,7 @@ func (a *acceptanceAPI) RoundTrip(request *http.Request) (*http.Response, error)
 			"id": testWebhookID, "scope": "route", "project_ids": []any{}, "route_ids": []any{testRouteID}, "route_id": body["route_id"],
 			"name": body["name"], "url": body["url"], "events": body["events"], "enabled": body["enabled"],
 			"include_machine_events": body["include_machine_events"], "secret": "whsec_test", "last_called_at": nil, "has_basic_auth": false,
-			"created_at": "2026-09-29T00:00:00Z", "updated_at": "2026-09-29T00:00:00Z", "delivery_mode_filter": "all",
+			"created_at": "2026-09-29T00:00:00Z", "updated_at": "2026-09-29T00:00:00Z", "delivery_mode_filter": "live",
 		}
 		return apiResponse(request, http.StatusCreated, map[string]any{"data": a.webhook, "message": "Webhook created successfully."})
 	case request.Method == http.MethodGet && path == "/v1/webhooks/"+testWebhookID:
@@ -313,6 +313,7 @@ func TestAccCurrentSDKSubset(t *testing.T) {
 					resource.TestCheckResourceAttr("lettermint_route.test", "inbound_unmatched_action", "quarantine"),
 					resource.TestCheckResourceAttr("lettermint_route.test", "inbound_quarantine_malware", "false"),
 					resource.TestCheckResourceAttr("lettermint_webhook.test", "secret", "whsec_test"),
+					resource.TestCheckResourceAttr("lettermint_webhook.test", "delivery_mode_filter", "live"),
 				),
 			},
 			{

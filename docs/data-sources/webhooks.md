@@ -44,6 +44,7 @@ data "lettermint_webhooks" "route" {
 Read-Only:
 
 - `created_at` (String)
+- `delivery_mode_filter` (String) Message delivery modes accepted by this webhook (`live`, `sandbox`, or `both`).
 - `enabled` (Boolean)
 - `events` (List of String)
 - `has_basic_auth` (Boolean) Whether the webhook has Basic Auth credentials.
